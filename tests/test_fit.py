@@ -112,6 +112,8 @@ def test_offer_lookup_and_fit_cache(conn):
 
     assert db.get_fit(conn, o, "profile-hash", "m") is None
     db.save_fit(conn, o, "profile-hash", "m", {"summary": "ok"})
+    db.save_fit(conn, o, "profile-hash", "m", {"summary": "first"})
+    db.save_fit(conn, o, "profile-hash", "m", {"summary": "ok"})  # analysed again: replaced
     assert db.get_fit(conn, o, "profile-hash", "m") == {"summary": "ok"}
     assert db.get_fit(conn, o, "other-profile", "m") is None  # another profile, another fit
     assert db.get_fit(conn, o, "profile-hash", "m", "en") is None  # written in another language

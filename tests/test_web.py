@@ -28,7 +28,7 @@ class FakeGeocoder:
         return [Town("Mulhouse", "68224", ("68100", "68200"), *MULHOUSE, 105000)][:limit]
 
 
-def fake_fit(text, profile, lang="fr"):
+def fake_fit(text, profile):
     return check(Fit(**json.loads(json.dumps(FIT))), text, profile)
 
 
@@ -44,7 +44,9 @@ def web(indexed, tmp_path):  # noqa: F811
         embedder=FakeEmbedder,
         reranker=FakeReranker,
         rewrite=None,
-        analyse=lambda text, prof, lang="fr": calls.append(f"fit-{lang}") or fake_fit(text, prof),
+        analyse=lambda text, prof, lang="fr", on_partial=None: (
+            calls.append(f"fit-{lang}") or fake_fit(text, prof)
+        ),
         draft=lambda text, contact, prof: check_draft(Draft(**DRAFT), prof),
         allows_ai_input=lambda url: True,
     )
@@ -253,3 +255,26 @@ def test_density_draws_the_country_with_its_offers(web, conn):
     assert sum(cell["count"] for cell in found["cells"]) <= found["total"]
     cell = max(found["cells"], key=lambda c: c["count"])
     assert cell["count"] > 0 and abs(cell["town"][0] - cell["lat"]) < 0.2
+
+
+def test_the_reranker_leaves_the_card_for_the_local_model(monkeypatch):
+    import time
+
+    from job_radar import llm
+    from job_radar.web.app import _lazy, card_for_the_llm
+
+    built = []
+    reranker = _lazy(lambda: built.append(1) or object())
+    reranker()
+    monkeypatch.setattr(llm, "MODEL", "claude-x")
+    with card_for_the_llm(reranker):
+        reranker()
+    assert len(built) == 1  # Claude answers elsewhere: nothing to free
+    monkeypatch.setattr(llm, "MODEL", "ollama:x")
+    with card_for_the_llm(reranker):
+        assert len(built) == 1
+    for _ in range(50):
+        if len(built) == 2:
+            break
+        time.sleep(0.02)
+    assert len(built) == 2  # back for the next search

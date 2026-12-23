@@ -421,3 +421,40 @@ def sheets(queries: Sequence[EvalQuery], to_judge: Sequence[dict]) -> dict[str, 
             "items": items,
         }
     return out
+
+
+# --- the generation: what the model says an offer asks for -----------------------------------
+
+
+@dataclass(frozen=True)
+class FitScore:
+    """One analysis against the list written by hand from the offer (eval/requirements.json)."""
+
+    found: int  # requirements of the list the model found
+    expected: int
+    right: int  # requirements given that the offer does ask for
+    given: int
+    repeated: int
+    false_covered: int  # shown as acquired for something the offer never asks for
+    covered: int
+
+
+def score_fit(requirements, must: Sequence[str], also: Sequence[str]) -> FitScore:
+    from .local_fit import _plain
+
+    def matches(pattern: str, skill: str) -> bool:
+        plain = _plain(skill)
+        return bool(re.search(pattern, plain) or re.search(pattern, skill.casefold()))
+
+    skills = [r.skill for r in requirements]
+    asked = [any(matches(p, s) for p in (*must, *also)) for s in skills]
+    covered = [ok for r, ok in zip(requirements, asked, strict=True) if r.status == "covered"]
+    return FitScore(
+        found=sum(any(matches(p, s) for s in skills) for p in must),
+        expected=len(must),
+        right=sum(asked),
+        given=len(skills),
+        repeated=len(skills) - len({_plain(s) for s in skills}),
+        false_covered=covered.count(False),
+        covered=len(covered),
+    )

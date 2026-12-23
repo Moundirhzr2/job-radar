@@ -1824,7 +1824,8 @@ function fitSection(offer) {
     );
   } else if (entry.status === "loading") {
     nodes.push(
-      h("p", { class: "busy-note", role: "status" }, t("fit.wait")),
+      entry.partial ? fitResult(entry.partial, offer, true) : null,
+      h("p", { class: "busy-note", role: "status" }, entry.partial ? t("fit.next") : t("fit.wait")),
       h(
         "button",
         { type: "button", class: "btn", "data-key": "fit", "aria-busy": "true", "aria-disabled": "true" },
@@ -1845,6 +1846,14 @@ async function runFit(offer, again = false) {
   const hadFocus = $("#panel-body").contains(document.activeElement);
   fits.set(key, { status: "loading" });
   if (state.offer === offer.id) renderPanel();
+  // The local model works in steps: show the first one as soon as it is ready.
+  const poll = setInterval(async () => {
+    const partial = await api(`/api/offers/${offer.id}/fit/partial?lang=${lang}`).catch(() => null);
+    if (!partial || fits.get(key)?.status !== "loading") return;
+    clearInterval(poll);
+    fits.set(key, { status: "loading", partial });
+    if (state.offer === offer.id && state.view === "radar") renderPanel();
+  }, 1500);
   try {
     const params = new URLSearchParams({ again: String(again), lang });
     const value = await api(`/api/offers/${offer.id}/fit?${params}`, { method: "POST" });
@@ -1852,13 +1861,15 @@ async function runFit(offer, again = false) {
     announce(t("announce.fit"));
   } catch (error) {
     fits.set(key, { status: "error", error });
+  } finally {
+    clearInterval(poll);
   }
   if (state.offer !== offer.id || state.view !== "radar") return;
   renderPanel();
   if (hadFocus && !$("#panel-body").contains(document.activeElement)) $("#fit-title")?.focus();
 }
 
-function fitResult(fit, offer) {
+function fitResult(fit, offer, partial = false) {
   const french = frenchSource(offer);
   const groups = [
     ["covered", "check"],
@@ -1889,6 +1900,7 @@ function fitResult(fit, offer) {
       );
     }
   }
+  if (partial) return nodes;
   nodes.push(
     h("p", { class: "hint" }, fit.cached ? t("fit.cached") : t("fit.saved")),
     h(

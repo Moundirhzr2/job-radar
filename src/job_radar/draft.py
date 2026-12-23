@@ -8,8 +8,10 @@ quote is looked up word for word; a fact whose quote cannot be found is flagged 
 
 from __future__ import annotations
 
+from typing import Literal
+
 import anthropic
-from pydantic import BaseModel, Field, PrivateAttr
+from pydantic import BaseModel, Field, PrivateAttr, create_model
 
 from .fit import DEFAULT_MODEL, quoted
 from .llm import is_local, ollama_parse
@@ -62,6 +64,25 @@ def check(draft: Draft, profile: str) -> Draft:
     return draft
 
 
+def write_local(content: str, profile: str, model: str, parse=ollama_parse) -> Draft:
+    """A small model copies quotes wrong: it cites the CV's line numbers instead."""
+    from .local_fit import numbered
+
+    cv = numbered(profile, "P")
+    fact = create_model("CitedFact", claim=(str, ...), profile_quote=(Literal[tuple(cv)], ...))
+    cited = create_model(
+        "CitedDraft",
+        subject=(str, Field(max_length=120)),
+        body=(str, ...),
+        facts=(list[fact], Field(max_length=6)),
+    )
+    lines = "\n".join(f"{key} {line}" for key, line in cv.items())
+    system = SYSTEM + "\n- profile_quote is the number of the profile line that states the fact."
+    answer = parse(model, cited, system, content.replace(profile, lines, 1), None)
+    facts = [Fact(claim=f.claim, profile_quote=cv[f.profile_quote]) for f in answer.facts]
+    return check(Draft(subject=answer.subject, body=answer.body, facts=facts), profile)
+
+
 def write(
     offer: str,
     contact: str,
@@ -76,7 +97,7 @@ def write(
         f"<contact>\n{contact or 'aucun contact publié'}\n</contact>"
     )
     if api is None and is_local(model):
-        return check(ollama_parse(model, Draft, SYSTEM, content, None), profile)
+        return write_local(content, profile, model)
     response = (api or client()).beta.messages.parse(
         model=model,
         max_tokens=16000,

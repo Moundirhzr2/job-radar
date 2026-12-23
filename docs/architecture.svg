@@ -70,6 +70,6 @@
   <path d="M813 334 V230" stroke="#5a6672" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M524 161 H576" stroke="#5a6672" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-  <text x="40" y="500" font-size="13" fill="#5a6672">Measured: nDCG@10, MRR, P@10, recall@50 on blind judgments · 169 tests · GitHub Actions CI</text>
+  <text x="40" y="500" font-size="13" fill="#5a6672">Measured: nDCG@10, MRR, P@10, recall@50 on blind judgments · 178 tests · GitHub Actions CI</text>
   <text x="40" y="524" font-size="13" fill="#5a6672">No job-board scraping · no personal data collected · with a local LLM, nothing leaves the laptop</text>
 </svg>

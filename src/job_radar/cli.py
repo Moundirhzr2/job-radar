@@ -560,6 +560,56 @@ def cmd_web(args) -> None:
     uvicorn.run(create_app(), host=args.host, port=args.port, log_level="warning")
 
 
+def cmd_eval_fit(args) -> None:
+    """Generation: the skills the model reads in offers, against a list written by hand."""
+    import json
+    import time
+    from pathlib import Path
+
+    from .evaluate import score_fit
+    from .fit import DEFAULT_MODEL, analyse, offer_text
+
+    profile = Path(args.profile).read_text(encoding="utf-8")
+    conn = _connect()
+    scores, seconds = [], []
+    for key, expected in json.loads(Path(args.reference).read_text(encoding="utf-8")).items():
+        source, source_id = key.split(" ")
+        row = conn.execute(
+            "SELECT title, company_name, city, description FROM offers"
+            " WHERE source = %s AND source_id = %s",
+            (source, source_id),
+        ).fetchone()
+        if row is None:
+            print(f"{expected['title']} : offre absente de la base")
+            continue
+        text = offer_text(row[0], row[1], row[2], ["apprenticeship"], None, row[3])
+        started = time.perf_counter()
+        fit = analyse(text, profile, model=args.model or DEFAULT_MODEL)
+        seconds.append(time.perf_counter() - started)
+        one = score_fit(fit.requirements, expected["must"], expected["also"])
+        scores.append(one)
+        print(
+            f"{expected['title']} : {one.found}/{one.expected} trouvées, "
+            f"{one.right}/{one.given} justes, {seconds[-1]:.0f} s",
+            flush=True,
+        )
+        if args.show:
+            print("   " + ", ".join(f"{r.skill} [{r.status}]" for r in fit.requirements))
+    if not scores:
+        sys.exit("Aucune offre de la référence n'est dans la base.")
+
+    def share(top: str, bottom: str) -> str:
+        total = sum(getattr(s, bottom) for s in scores)
+        value = sum(getattr(s, top) for s in scores)
+        return f"{value}/{total} ({value / total:.0%})" if total else "–"
+
+    print(f"\nExigences retrouvées : {share('found', 'expected')}")
+    print(f"Exigences justes : {share('right', 'given')}")
+    print(f"Répétées : {share('repeated', 'given')}")
+    print(f"« Acquis » que l'offre ne demande pas : {share('false_covered', 'covered')}")
+    print(f"Temps médian : {sorted(seconds)[len(seconds) // 2]:.0f} s")
+
+
 def cmd_eval_page(args) -> None:
     import json
     from pathlib import Path
@@ -750,6 +800,13 @@ def main(argv: list[str] | None = None) -> None:
     )
     p.add_argument("--out", default="eval/labels.json")
     p.set_defaults(func=cmd_eval_import)
+
+    p = ev.add_parser("fit", help="mesure la génération : les exigences lues dans les offres")
+    p.add_argument("--reference", default="eval/requirements.json")
+    p.add_argument("--profile", default="data/profile.md")
+    p.add_argument("--model", help="par défaut : RADAR_LLM")
+    p.add_argument("--show", action="store_true", help="affiche les compétences trouvées")
+    p.set_defaults(func=cmd_eval_fit)
 
     p = sub.add_parser(
         "fit", help="ton profil face à une offre : acquis, à confirmer, manques, mini-projets"

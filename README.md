@@ -30,7 +30,13 @@ A request goes through five steps, each of which can be switched off to measure 
 4. **School filter.** Many "apprenticeships" are ads from schools recruiting for their own programme. Readable rules (the name, the wording, an anonymous copy of a signed ad) mark them, and they go after the employers' offers, with a label. They are never hidden.
 5. **Confidence threshold.** When the best offer scores below 0.4, the radar says it found nothing convincing instead of presenting a weak match as an answer.
 
-Then comes the generation, the G of the RAG: on an offer it retrieved, a local model (qwen3.5:4b through Ollama, or Claude) compares the offer with my CV, lists what I have, what is left to prove and what is missing, and drafts a short message to the recruiter. Every quote it makes is looked up word for word in the offer and in the CV: a skill whose proof cannot be found in the CV is never shown as acquired, and a requirement the offer does not contain is flagged. On the trace kept in `docs/rag-trace.md`, 9 of the 12 quotes of the local model were found in the offer; the 3 others were flagged.
+Then comes the generation, the G of the RAG: a local model (qwen3.5:4b through Ollama) compares an offer with my CV. A small model fails when asked for everything at once, so the work is split:
+
+1. **The model reads the offer alone** and lists what it asks for, citing line numbers. It cannot invent a quote, nor credit the offer with skills it saw in my CV.
+2. **Code checks the list:** what the offer never writes is dropped, duplicates are merged, and a skill is "covered" only if my CV names it.
+3. **The model finishes with what is left:** close experience, and a small project for the main gaps.
+
+The page shows step 1 while step 3 is still running. The draft to the recruiter works the same way: each fact cites a line of my CV. Claude can replace the local model.
 
 `radar explain "alternance data analyst"` prints what each step produced on a real search; one such trace is kept in `docs/rag-trace.md`.
 
@@ -60,11 +66,26 @@ What each step brings, with a 95% interval (paired bootstrap over the requests):
 
 **Read 0.91 with care.** I wrote the school rules after reading these same judgments, so the score is optimistic. On 75 other offers, 29 of the 30 marked ads were right and 6 school ads out of 45 unmarked offers were missed; I then added those cases to the rules. Nine requests remain a small set, and the last 27 offers were not judged blind.
 
+### The generation
+
+Eight offers, with the list of what each one asks for written before seeing any answer (`eval/requirements.json`). Same model, same card:
+
+| | One big request | In steps |
+|---|---:|---:|
+| Listed skills the offer really asks for | 69% | **93%** |
+| "Covered" skills the offer never asks for | 57% | **0%** |
+| Skills of the offer that were found | 83% | **85%** |
+| Time per offer | 73 s | **41 s** |
+
+Two settings came from these same offers (the length of the list, the names of degrees), and eight offers are few. `radar eval fit` runs it again.
+
+Speed also came from the card: left alone, Ollama kept 14 of 33 layers on the GPU and wrote 5 tokens/s. With all 33 it writes 28, and the re-ranker leaves the 4 GB card while the model answers.
+
 ## What it does
 
 - **The map of what is hiring:** apprenticeships from France Travail and La bonne alternance (Hellowork, APEC, Meteojob…) across France, with or without a radius.
 - **The hidden market:** 8,600 companies that take apprentices in computing without an offer, each with a link to apply.
-- **My CV against an offer:** covered, to confirm, missing, and a weekend project for each important gap.
+- **My CV against an offer:** covered, to confirm, missing, and a weekend project for the main gaps.
 - **A draft to the recruiter,** written in the offer's language; I read it, edit it and send it myself.
 - **The same search on LinkedIn, Welcome to the Jungle, HelloWork and Indeed,** as prefilled links opened in my browser: the radar never reads those sites.
 - **A reply tracker:** one click when a company answers, then the reply rate, the average delay and who still has to answer.
@@ -87,7 +108,7 @@ uv run radar index                   # vectors of the new offers, on the GPU whe
 uv run radar web                     # http://127.0.0.1:8000
 ```
 
-`scripts\install-refresh-task.ps1` refreshes everything every night at 4:00. Other commands: `radar search`, `radar explain`, `radar fit`, `radar draft`, `radar eval pool | page | import | score`.
+`scripts\install-refresh-task.ps1` refreshes everything every night at 4:00. Other commands: `radar search`, `radar explain`, `radar fit`, `radar draft`, `radar eval pool | page | import | score | fit`.
 
 ## Rules
 
@@ -99,7 +120,7 @@ Official APIs and data published by the companies only. No scraping of job board
 docker compose up -d --wait && uv run pytest
 ```
 
-169 tests: the sources and their failures, the hours rules for student jobs, the hybrid SQL search on a real PostgreSQL, the re-ranking, the school rules, the reply tracker, the local LLM against a fake Ollama server, the quote checks, the web API and the evaluation. GitHub Actions runs them on every push.
+178 tests: the sources and their failures, the hours rules for student jobs, the hybrid SQL search on a real PostgreSQL, the re-ranking, the school rules, the reply tracker, the local LLM against a fake Ollama server, the quote checks, the web API and the evaluation. GitHub Actions runs them on every push.
 
 ## Files
 
@@ -111,6 +132,7 @@ docker compose up -d --wait && uv run pytest
 | `src/job_radar/rerank.py`, `embed.py` | the local models and where they run (GPU or CPU) |
 | `src/job_radar/pipeline.py`, `explain.py` | the five steps, and the step-by-step trace |
 | `src/job_radar/schools.py` | the rules that recognise an ad posted by a school |
+| `src/job_radar/local_fit.py` | the CV against an offer, in steps for a small model |
 | `src/job_radar/fit.py`, `draft.py` | CV against an offer, draft to the recruiter, quote checks |
 | `src/job_radar/evaluate.py`, `judge_page.*` | pooling, blind judging page, nDCG / MRR / P@10 / recall |
 | `src/job_radar/web/` | FastAPI and the page (Leaflet map, French and English) |

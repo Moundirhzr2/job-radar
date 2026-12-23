@@ -47,3 +47,17 @@ def test_no_contact_refusal_and_missing_profile(stub):  # noqa: F811
         write(OFFER, "", PROFILE, api=api)
     with pytest.raises(ValueError, match="profile.md"):
         write(OFFER, "", "", api=api)
+
+
+def test_a_local_draft_cites_lines_of_the_cv():
+    from job_radar.draft import write_local
+
+    profile = "Projets\nPipeline SNCF en Python"
+
+    def parse(model, output, system, content, client):
+        assert "P2 Pipeline SNCF en Python" in content
+        fact = {"claim": "Un pipeline", "profile_quote": "P2"}
+        return output.model_validate({"subject": "S", "body": "B", "facts": [fact]})
+
+    draft = write_local(f"<profile>\n{profile}\n</profile>", profile, "ollama:x", parse)
+    assert draft.facts[0].profile_quote == "Pipeline SNCF en Python" and draft.facts[0].found

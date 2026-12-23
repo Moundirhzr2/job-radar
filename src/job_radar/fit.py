@@ -24,7 +24,7 @@ from typing import Literal
 import anthropic
 from pydantic import BaseModel, Field, PrivateAttr
 
-from .llm import MODEL, is_local, ollama_parse
+from .llm import MODEL, is_local
 from .rewrite import FALLBACK_BETA, client
 
 DEFAULT_MODEL = MODEL
@@ -161,13 +161,20 @@ def analyse(
     api: anthropic.Anthropic | None = None,
     model: str = DEFAULT_MODEL,
     lang: str = "fr",
+    on_partial: Callable[[Fit], None] | None = None,
 ) -> Fit:
+    """`on_partial` is called with a first, incomplete answer when the engine works in steps
+    (the local model); Claude answers in one piece."""
     if not profile.strip():
         raise ValueError("Sans profil, il n'y a rien à comparer : renseigner data/profile.md.")
     system = SYSTEM.format(language=LANGUAGES[lang])
     content = f"<profile>\n{profile}\n</profile>\n\n<offer>\n{offer}\n</offer>"
     if api is None and is_local(model):  # same checks: every quote is looked up word for word
-        return check(ollama_parse(model, Fit, system, content, None), offer, profile)
+        from . import local_fit
+
+        return check(
+            local_fit.analyse(offer, profile, model, lang, on_partial=on_partial), offer, profile
+        )
     response = (api or client()).beta.messages.parse(
         model=model,
         max_tokens=16000,
@@ -202,6 +209,10 @@ def fit_offer(
         offer.title, offer.company, offer.city, offer.kinds, offer.weekly_hours, offer.description
     )
     profile_hash = hashlib.sha256(profile.encode()).hexdigest()
+    if is_local(model):
+        from .local_fit import VERSION
+
+        model += f"+{VERSION}"  # other questions, other answers: an older cache stays aside
     cached = None if again else db.get_fit(conn, offer, profile_hash, model, lang)
     if cached:
         return check(Fit(**cached), text, profile), True

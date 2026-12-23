@@ -632,3 +632,8 @@ a.row:hover .t > span:last-child { transform: translateX(3px); }
   .views a { padding-inline: 12px; }
   .legend { display: none; }
 }
+
+/* The narrowest phones: the radius slider gives up its width first. */
+@media (max-width: 340px) {
+  .radius input[type="range"] { width: 72px; min-width: 0; }
+}

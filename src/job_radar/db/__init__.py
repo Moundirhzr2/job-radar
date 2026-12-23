@@ -215,7 +215,10 @@ def save_fit(
 ) -> None:
     conn.execute(
         "INSERT INTO offer_fits (offer_id, offer_hash, profile_hash, model, lang, result)"
-        " VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+        " VALUES (%s, %s, %s, %s, %s, %s)"
+        # same key, new answer: the student asked for the analysis again
+        " ON CONFLICT (offer_id, offer_hash, profile_hash, model, lang)"
+        " DO UPDATE SET result = excluded.result",
         (offer.id, offer.content_hash, profile_hash, model, lang, Jsonb(result)),
     )
 

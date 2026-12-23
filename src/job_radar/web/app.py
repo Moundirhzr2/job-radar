@@ -1,10 +1,11 @@
 """FastAPI application: JSON API under /api, the page at /."""
 
+import gc
 import os
 import threading
 from collections import Counter, OrderedDict, defaultdict
 from collections.abc import Callable, Iterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass, field
 from datetime import date
 from hashlib import sha256
@@ -19,7 +20,7 @@ from pgvector.psycopg import register_vector
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel
 
-from .. import db
+from .. import db, llm
 from ..models import Kind
 from ..sources.geo import Geocoder, GeocodingUnavailable
 
@@ -61,7 +62,28 @@ def _lazy(factory: Callable[[], object]) -> Callable[[], object]:
                 box.append(factory())
             return box[0]
 
+    def drop():
+        with lock:
+            box.clear()
+
+    get.drop = drop
     return get
+
+
+@contextmanager
+def card_for_the_llm(reranker) -> Iterator[None]:
+    """A 4 GB card cannot hold the re-ranker and the local LLM: together, the LLM wrote 14
+    tokens/s instead of 30. The re-ranker leaves for the answer and comes back right after."""
+    drop = getattr(reranker, "drop", None)
+    if drop is None or not llm.is_local(llm.MODEL):
+        yield
+        return
+    drop()
+    gc.collect()  # the ONNX session gives its memory back when the object really goes
+    try:
+        yield
+    finally:
+        threading.Thread(target=reranker, daemon=True).start()
 
 
 def _embedder():
@@ -82,10 +104,10 @@ def _rewrite(request: str, profile: str):
     return rewrite(request, profile)
 
 
-def _analyse(offer: str, profile: str, lang: str = "fr"):
+def _analyse(offer: str, profile: str, lang: str = "fr", on_partial=None):
     from ..fit import analyse
 
-    return analyse(offer, profile, lang=lang)
+    return analyse(offer, profile, lang=lang, on_partial=on_partial)
 
 
 def _draft(offer: str, contact: str, profile: str):
@@ -115,7 +137,7 @@ class Services:
     embedder: Callable[[], object] = field(default_factory=lambda: _lazy(_embedder))
     reranker: Callable[[], object] = field(default_factory=lambda: _lazy(_reranker))
     rewrite: Callable[[str, str], object] | None = _rewrite
-    analyse: Callable[..., object] = _analyse  # (offer, profile, lang="fr")
+    analyse: Callable[..., object] = _analyse  # (offer, profile, lang, on_partial)
     draft: Callable[[str, str, str], object] = _draft
     allows_ai_input: Callable[[str], bool] = field(default_factory=_allows_ai_input)
 
@@ -536,22 +558,43 @@ def create_app(services: Services | None = None) -> FastAPI:
             "application_id": tracked[0] if tracked else None,
         }
 
-    @app.post("/api/offers/{offer_id}/fit")
-    def fit(conn: Conn, offer_id: int, again: bool = False, lang: Lang = "fr"):
-        from ..fit import fit_offer
+    partial_fits: dict[tuple[int, str], dict] = {}  # analyses under way, first step done
 
-        o = stored_offer(conn, offer_id)
-        profile = profile_for_claude(o)
-        try:
-            result, cached = fit_offer(conn, o, profile, services.analyse, again=again, lang=lang)
-        except Exception as exc:
-            raise fail(502, "fit_failed", f"Analyse impossible ({type(exc).__name__}).") from exc
+    def _fit_json(result, cached: bool) -> dict:
         return {
             "summary": result.summary,
             "requirements": [_requirement_json(r) for r in result.requirements],
             "projects": [p.model_dump() for p in result.projects],
             "cached": cached,
         }
+
+    @app.get("/api/offers/{offer_id}/fit/partial")
+    def partial_fit(offer_id: int, lang: Lang = "fr"):
+        """What an analysis under way already found, or null."""
+        return partial_fits.get((offer_id, lang))
+
+    @app.post("/api/offers/{offer_id}/fit")
+    def fit(conn: Conn, offer_id: int, again: bool = False, lang: Lang = "fr"):
+        from ..fit import fit_offer
+
+        o = stored_offer(conn, offer_id)
+        profile = profile_for_claude(o)
+        key = (offer_id, lang)
+
+        def analyse(text, prof, lang):
+            def first_step(fit):
+                partial_fits[key] = _fit_json(fit, False)
+
+            with card_for_the_llm(services.reranker):
+                return services.analyse(text, prof, lang=lang, on_partial=first_step)
+
+        try:
+            result, cached = fit_offer(conn, o, profile, analyse, again=again, lang=lang)
+        except Exception as exc:
+            raise fail(502, "fit_failed", f"Analyse impossible ({type(exc).__name__}).") from exc
+        finally:
+            partial_fits.pop(key, None)
+        return _fit_json(result, cached)
 
     @app.post("/api/offers/{offer_id}/draft")
     def draft(conn: Conn, offer_id: int):
@@ -563,7 +606,8 @@ def create_app(services: Services | None = None) -> FastAPI:
         profile = profile_for_claude(o)
         text = offer_text(o.title, o.company, o.city, o.kinds, o.weekly_hours, o.description)
         try:
-            result = services.draft(text, o.contact, profile)
+            with card_for_the_llm(services.reranker):
+                result = services.draft(text, o.contact, profile)
         except Exception as exc:
             raise fail(
                 502, "draft_failed", f"Brouillon impossible ({type(exc).__name__})."
