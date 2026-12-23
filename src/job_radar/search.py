@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Literal
 
 import numpy as np
@@ -54,6 +55,7 @@ class Candidate:
     latitude: float | None = None
     longitude: float | None = None
     source: str = ""
+    school: str | None = None  # why a school is thought to have posted it
     extra: dict = field(default_factory=dict, compare=False)
 
 
@@ -61,7 +63,9 @@ _SQL = """
 WITH here AS (SELECT ST_SetSRID(ST_MakePoint(%(lon)s, %(lat)s), 4326)::geography AS p),
 area AS (
     SELECT o.id FROM offers o, here
-    WHERE ST_DWithin(o.location, here.p, %(radius_m)s) AND o.closed_at IS NULL
+    WHERE ST_DWithin(o.location, here.p, %(radius_m)s)
+      AND (o.closed_at IS NULL OR o.closed_at > %(as_of)s::timestamptz)
+      AND (%(as_of)s::timestamptz IS NULL OR o.first_seen <= %(as_of)s::timestamptz)
       AND (%(kinds)s::text[] IS NULL OR o.kinds && %(kinds)s::text[])
 ),
 -- One tsquery from all keywords: words of a keyword are AND-ed, keywords are OR-ed.
@@ -99,8 +103,8 @@ fused AS (
 SELECT o.id, o.title, o.company_name, o.city, o.url, o.kinds,
        ST_Distance(o.location, here.p) / 1000, o.description,
        f.vector_rank, f.text_rank, f.score, o.weekly_hours,
-       ST_Y(o.location::geometry), ST_X(o.location::geometry), o.source
-FROM fused f JOIN offers o USING (id), here
+       ST_Y(o.location::geometry), ST_X(o.location::geometry), o.source, s.clue
+FROM fused f JOIN offers o USING (id) LEFT JOIN offer_schools s ON s.offer_id = o.id, here
 ORDER BY f.score DESC, o.id
 LIMIT %(limit)s
 """
@@ -113,7 +117,10 @@ def search(
     mode: Mode = "hybrid",
     pool: int = 100,
     limit: int = 50,
+    as_of: datetime | None = None,
 ) -> list[Candidate]:
+    """`as_of`: the offers online on that date, so that an evaluation can be run again on the
+    corpus that was judged."""
     use_vector = mode in ("hybrid", "vector")
     use_text = mode in ("hybrid", "fulltext") and bool(query.keywords)
     if use_vector and query_vector is None:
@@ -132,6 +139,7 @@ def search(
             "pool": pool,
             "limit": limit,
             "rrf_k": RRF_K,
+            "as_of": as_of,
         },
     ).fetchall()
     return [Candidate(*row) for row in rows]

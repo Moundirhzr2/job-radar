@@ -145,6 +145,7 @@ class ApplicationIn(BaseModel):
     contact: str = ""
     applied_on: date | None = None
     follow_up_on: date | None = None
+    answered_on: date | None = None
     notes: str = ""
 
 
@@ -157,6 +158,7 @@ class ApplicationPatch(BaseModel):
     contact: str | None = None
     applied_on: date | None = None
     follow_up_on: date | None = None
+    answered_on: date | None = None
     notes: str | None = None
 
 
@@ -219,6 +221,7 @@ def _application_json(a: db.Application) -> dict:
         "contact": a.contact,
         "applied_on": a.applied_on.isoformat() if a.applied_on else None,
         "follow_up_on": a.follow_up_on.isoformat() if a.follow_up_on else None,
+        "answered_on": a.answered_on.isoformat() if a.answered_on else None,
         "follow_up_due": due and a.follow_up_on <= today,
         "notes": a.notes,
         "offer_open": a.offer_open,
@@ -358,6 +361,26 @@ def create_app(services: Services | None = None) -> FastAPI:
             for city, count, lat, lon in db.offer_towns(conn)
         ]
 
+    @app.get("/api/density")
+    def density(conn: Conn):
+        """How many open offers in each cell of a grid over France: the picture of the home page."""
+        cells = db.offer_density(conn)
+        return {
+            "total": conn.execute("SELECT count(*) FROM offers WHERE closed_at IS NULL").fetchone()[
+                0
+            ],
+            "cells": [
+                {
+                    "lat": round(lat, 3),
+                    "lon": round(lon, 3),
+                    "count": count,
+                    "city": city,
+                    "town": [round(town_lat, 5), round(town_lon, 5)],
+                }
+                for lat, lon, count, city, town_lat, town_lon in cells
+            ],
+        }
+
     @app.get("/api/radar")
     def radar(conn: Conn, lat: Lat, lon: Lon, radius_km: Radius = None, kind: Kinds = None):
         offers = db.offers_within(conn, lat, lon, reach(radius_km), kind, limit=RADAR_LIMIT)
@@ -471,6 +494,7 @@ def create_app(services: Services | None = None) -> FastAPI:
                     "lon": c.longitude,
                     "url": c.url,
                     "score": c.extra.get("rerank"),
+                    "school": bool(c.school),
                     "weak": "rerank" in c.extra and c.extra["rerank"] < CONFIDENCE,
                 }
                 for c in results.candidates

@@ -21,21 +21,24 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import random
 import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from .pipeline import find
 
-# name -> (mode, rewrite, rerank)
-CONFIGS: dict[str, tuple[str, bool, bool]] = {
-    "mots-clés seuls": ("fulltext", False, False),
-    "vecteurs seuls": ("vector", False, False),
-    "hybride": ("hybrid", False, False),
-    "hybride + re-ranking": ("hybrid", False, True),
-    "réécriture + hybride": ("hybrid", True, False),
-    "réécriture + hybride + re-ranking": ("hybrid", True, True),
+# name -> (mode, rewrite, rerank, schools last)
+CONFIGS: dict[str, tuple[str, bool, bool, bool]] = {
+    "mots-clés seuls": ("fulltext", False, False, False),
+    "vecteurs seuls": ("vector", False, False, False),
+    "hybride": ("hybrid", False, False, False),
+    "hybride + re-ranking": ("hybrid", False, True, False),
+    "hybride + re-ranking + écoles": ("hybrid", False, True, True),
+    "réécriture + hybride": ("hybrid", True, False, False),
+    "réécriture + hybride + re-ranking": ("hybrid", True, True, False),
 }
 
 
@@ -71,9 +74,18 @@ def ranked_keys(conn, query: EvalQuery, results) -> list[str]:
 
 
 def run_config(
-    conn, query: EvalQuery, name: str, town, embedder, reranker, rewriter, profile: str, depth: int
+    conn,
+    query: EvalQuery,
+    name: str,
+    town,
+    embedder,
+    reranker,
+    rewriter,
+    profile: str,
+    depth: int,
+    as_of: datetime | None = None,
 ):
-    mode, use_rewrite, use_rerank = CONFIGS[name]
+    mode, use_rewrite, use_rerank, schools_last = CONFIGS[name]
     results = find(
         conn,
         query.request,
@@ -86,6 +98,8 @@ def run_config(
         reranker=reranker if use_rerank else None,
         mode=mode,
         limit=depth,
+        schools_last=schools_last,
+        as_of=as_of,
     )
     return results
 
@@ -195,6 +209,28 @@ def score(rankings: dict[str, dict[str, list[str]]], labels: dict[str, str]) -> 
     return rows
 
 
+def paired_gain(
+    rankings: dict[str, dict[str, list[str]]],
+    labels: dict[str, str],
+    before: str,
+    after: str,
+    draws: int = 10_000,
+) -> tuple[float, float, float, int, int, int]:
+    """nDCG@10 gained by `after` over `before` on the same requests: mean, 95 % bootstrap
+    interval, and how many requests got better, equal, worse. With a handful of requests an
+    average alone says little: the interval shows how much of it could be luck."""
+    one = {
+        c: {q: score({c: {q: r}}, labels)[0].ndcg10 for q, r in rankings[c].items()}
+        for c in (before, after)
+    }
+    gains = [one[after][q] - v for q, v in one[before].items() if v is not None]
+    rng = random.Random(0)
+    means = sorted(sum(rng.choices(gains, k=len(gains))) / len(gains) for _ in range(draws))
+    better, worse = sum(g > 1e-9 for g in gains), sum(g < -1e-9 for g in gains)
+    low, high = means[int(draws * 0.025)], means[int(draws * 0.975)]
+    return sum(gains) / len(gains), low, high, better, len(gains) - better - worse, worse
+
+
 def to_markdown(rows: Sequence[Row]) -> str:
     def f(v):
         return "–" if v is None else f"{v:.2f}"
@@ -274,6 +310,7 @@ def collect(
     profile: str,
     configs: Sequence[str],
     depth: int = 50,
+    as_of: datetime | None = None,
 ) -> Collected:
     """Rankings per configuration and request, and what each ranked offer looks like."""
     rankings: dict[str, dict[str, list[str]]] = {c: {} for c in configs}
@@ -283,7 +320,7 @@ def collect(
     for q in queries:
         for name in configs:
             res = run_config(
-                conn, q, name, towns[q.town], embedder, reranker, rewriter, profile, depth
+                conn, q, name, towns[q.town], embedder, reranker, rewriter, profile, depth, as_of
             )
             keys = ranked_keys(conn, q, res)
             rankings[name][q.id] = keys

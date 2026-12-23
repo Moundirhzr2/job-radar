@@ -241,3 +241,15 @@ def test_without_a_radius_the_radar_and_the_search_cover_all_of_france(web):
     assert any(o["distance_km"] > 30 for o in everywhere["offers"])  # Strasbourg
     found = web.get("/api/search", params=here | {"q": "developpeur python"}).json()
     assert any(r["distance_km"] > 30 for r in found["results"])
+
+
+def test_density_draws_the_country_with_its_offers(web, conn):
+    conn.execute("UPDATE offers SET city = 'Mulhouse' WHERE city = ''")
+    found = web.get("/api/density").json()
+    assert (
+        found["total"]
+        == conn.execute("SELECT count(*) FROM offers WHERE closed_at IS NULL").fetchone()[0]
+    )
+    assert sum(cell["count"] for cell in found["cells"]) <= found["total"]
+    cell = max(found["cells"], key=lambda c: c["count"])
+    assert cell["count"] > 0 and abs(cell["town"][0] - cell["lat"]) < 0.2

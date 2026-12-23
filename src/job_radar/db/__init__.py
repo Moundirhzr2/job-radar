@@ -17,13 +17,18 @@ from ..models import Kind, Offer
 from ..sources.companies import Company
 from ..sources.la_bonne_boite import HiringCompany
 
+# A PC that goes to sleep in the middle of a refresh leaves a dead session holding its locks, and
+# everything else waits behind it (it once stopped the radar for 23 days). PostgreSQL now ends
+# such a transaction by itself, and nobody waits more than a minute for a lock.
+TIMEOUTS = "-c transaction_timeout=30min -c lock_timeout=60s"
+
 
 def connect(url: str) -> psycopg.Connection:
     """Autocommit connection: each `with conn.transaction()` block is a real transaction that
     commits when it ends. (Without autocommit, a block opened after any query is only a
     savepoint inside an implicit transaction, and its writes are lost when the program exits
     without an explicit commit.)"""
-    conn = psycopg.connect(url, autocommit=True)
+    conn = psycopg.connect(url, autocommit=True, options=TIMEOUTS)
     try:
         register_vector(conn)
     except psycopg.ProgrammingError:
@@ -32,9 +37,17 @@ def connect(url: str) -> psycopg.Connection:
 
 
 def init_schema(conn: psycopg.Connection) -> None:
+    """Create or upgrade the tables, only when schema.sql changed: even an ALTER TABLE with
+    nothing to do locks the whole table. The version applied is kept as the table's comment."""
     sql = files("job_radar.db").joinpath("schema.sql").read_text(encoding="utf-8")
-    conn.execute(sql)
-    conn.commit()
+    version = "schema " + hashlib.sha256(sql.encode()).hexdigest()[:16]
+    (applied,) = conn.execute(
+        "SELECT obj_description(to_regclass('offers'), 'pg_class')"
+    ).fetchone()
+    if applied != version:
+        conn.execute(sql)
+        conn.execute(f"COMMENT ON TABLE offers IS '{version}'")
+        conn.commit()
     register_vector(conn)
 
 
@@ -280,11 +293,12 @@ def offers_within(
     return [RadarOffer(*row) for row in rows]
 
 
-def offer_towns(conn: psycopg.Connection, limit: int = 8) -> list[tuple[str, int, float, float]]:
+def offer_towns(conn: psycopg.Connection, limit: int = 6) -> list[tuple[str, int, float, float]]:
     """Towns with the most open offers on the map: where the radar already has something to show.
 
     Spellings differ between sources ("Mulhouse", "MULHOUSE"): grouped without case, named the
-    way most offers name it, placed at the town centre when some offers are placed there.
+    way most offers name it, placed at the town centre when some offers are placed there. Two
+    towns far apart can share a name (Saint-Denis): grouped by degree too.
     """
     return conn.execute(
         """
@@ -295,11 +309,43 @@ def offer_towns(conn: psycopg.Connection, limit: int = 8) -> list[tuple[str, int
                         avg(ST_X(location::geometry)))
         FROM offers
         WHERE closed_at IS NULL AND location IS NOT NULL AND city <> ''
-        GROUP BY lower(city)
+          AND ST_Y(location::geometry) > 41 -- mainland France and Corsica, like the home page map
+        GROUP BY lower(city), round(ST_Y(location::geometry)), round(ST_X(location::geometry))
         ORDER BY count(*) DESC, 1
         LIMIT %s
         """,
         (limit,),
+    ).fetchall()
+
+
+def offer_density(
+    conn: psycopg.Connection, step_lat: float = 0.17, step_lon: float = 0.245
+) -> list[tuple[float, float, int, str, float, float]]:
+    """Open offers on a grid over metropolitan France, to draw the country with its own offers.
+
+    One row per cell that has ever had an offer: its centre, its open offers, and its main town
+    with where that town is."""
+    return conn.execute(
+        """
+        WITH points AS (
+            SELECT ST_Y(location::geometry) AS lat, ST_X(location::geometry) AS lon,
+                   closed_at IS NULL AS open, city
+            FROM offers WHERE location IS NOT NULL
+        ), towns AS (
+            SELECT floor(lat / %(dlat)s) AS r, floor(lon / %(dlon)s) AS c, lower(city) AS town,
+                   mode() WITHIN GROUP (ORDER BY city) AS city,
+                   count(*) FILTER (WHERE open) AS n, avg(lat) AS lat, avg(lon) AS lon
+            FROM points
+            WHERE lat BETWEEN 41.3 AND 51.2 AND lon BETWEEN -5.3 AND 9.7 AND city <> ''
+            GROUP BY 1, 2, 3
+        )
+        SELECT (r + 0.5) * %(dlat)s, (c + 0.5) * %(dlon)s, sum(n)::int,
+               (array_agg(city ORDER BY n DESC, town))[1],
+               (array_agg(lat ORDER BY n DESC, town))[1],
+               (array_agg(lon ORDER BY n DESC, town))[1]
+        FROM towns GROUP BY r, c ORDER BY r, c
+        """,
+        {"dlat": step_lat, "dlon": step_lon},
     ).fetchall()
 
 
@@ -603,6 +649,40 @@ def offers_to_embed(conn: psycopg.Connection, limit: int = 5000) -> list[tuple]:
     ).fetchall()
 
 
+def mark_schools(conn: psycopg.Connection) -> int:
+    """Read the offers new or edited since the last pass for signs that a school posted them.
+    Returns how many were found."""
+    from ..schools import RULES, copies, school_clue
+
+    rows = conn.execute(
+        "SELECT o.id, o.content_hash || %(rules)s, o.company_name, o.title, o.description "
+        "FROM offers o LEFT JOIN offer_schools s "
+        "ON s.offer_id = o.id AND s.content_hash = o.content_hash || %(rules)s "
+        "WHERE s.offer_id IS NULL",
+        {"rules": RULES},
+    ).fetchall()
+    clues = {i: school_clue(company, text) or "" for i, _, company, _, text in rows}
+    signed = [
+        t
+        for (t,) in conn.execute(
+            "SELECT o.title FROM offers o JOIN offer_schools s ON s.offer_id = o.id "
+            "WHERE s.clue <> ''"
+        )
+    ]
+    signed += [title for i, _, _, title, _ in rows if clues[i]]
+    clues |= copies(
+        {i: title for i, _, company, title, _ in rows if not company and not clues[i]}, signed
+    )
+    conn.execute(
+        "INSERT INTO offer_schools (offer_id, content_hash, clue) "
+        "SELECT * FROM unnest(%s::bigint[], %s::text[], %s::text[]) "
+        "ON CONFLICT (offer_id) DO UPDATE SET content_hash = EXCLUDED.content_hash, "
+        "clue = EXCLUDED.clue",
+        ([r[0] for r in rows], [r[1] for r in rows], [clues[r[0]] for r in rows]),
+    )
+    return sum(map(bool, clues.values()))
+
+
 def set_embeddings(conn: psycopg.Connection, rows: Sequence[tuple[int, object]]) -> None:
     with conn.transaction(), conn.cursor() as cur:
         cur.executemany("UPDATE offers SET embedding = %s WHERE id = %s", [(v, i) for i, v in rows])
@@ -611,11 +691,12 @@ def set_embeddings(conn: psycopg.Connection, rows: Sequence[tuple[int, object]])
 # --- the application tracker -------------------------------------------------------------
 
 STATUSES = ("to_apply", "sent", "followed_up", "interview", "offer", "rejected", "dropped")
+ANSWERS = ("interview", "offer", "rejected")  # what a company can reply
 FOLLOW_UP_DAYS = 7  # a week without an answer: time to follow up
 
 _APPLICATION_FIELDS = (
     "offer_id", "siret", "company", "title", "url", "status", "channel", "contact",
-    "applied_on", "follow_up_on", "notes",
+    "applied_on", "follow_up_on", "answered_on", "notes",
 )  # fmt: skip
 
 
@@ -632,6 +713,7 @@ class Application:
     contact: str
     applied_on: object
     follow_up_on: object
+    answered_on: object  # the day the company replied
     notes: str
     created_at: object
     updated_at: object
@@ -640,7 +722,7 @@ class Application:
 
 _SELECT_APPLICATIONS = """
 SELECT a.id, a.offer_id, a.siret, a.company, a.title, a.url, a.status, a.channel, a.contact,
-       a.applied_on, a.follow_up_on, a.notes, a.created_at, a.updated_at,
+       a.applied_on, a.follow_up_on, a.answered_on, a.notes, a.created_at, a.updated_at,
        CASE WHEN a.offer_id IS NULL THEN NULL ELSE o.closed_at IS NULL END
 FROM applications a LEFT JOIN offers o ON o.id = a.offer_id
 """
@@ -676,6 +758,12 @@ def _with_dates(values: dict, current: Application | None = None) -> dict:
         values["follow_up_on"] = applied + timedelta(days=FOLLOW_UP_DAYS)
     if status in ("interview", "offer", "rejected", "dropped") and "follow_up_on" not in values:
         values["follow_up_on"] = None  # an answer came, or the student stopped
+    if "answered_on" not in values:
+        # The first reply dates the answer: an offer after an interview does not move it.
+        if status in ANSWERS and (current is None or current.answered_on is None):
+            values["answered_on"] = date.today()
+        elif status in ("to_apply", "sent", "followed_up") and current and current.answered_on:
+            values["answered_on"] = None  # a reply noted by mistake
     return values
 
 

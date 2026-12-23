@@ -91,6 +91,14 @@ CREATE INDEX IF NOT EXISTS offers_kinds ON offers USING gin (kinds);
 CREATE INDEX IF NOT EXISTS offers_embedding ON offers USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX IF NOT EXISTS offers_tsv ON offers USING gin (tsv);
 
+-- Ce qui montre qu'une école publie l'offre pour sa propre formation ('' : rien), pour la version
+-- lue de l'offre. Une table à part : modifier offers réécrirait à chaque fois l'index vectoriel.
+CREATE TABLE IF NOT EXISTS offer_schools (
+    offer_id     bigint PRIMARY KEY REFERENCES offers (id) ON DELETE CASCADE,
+    content_hash text NOT NULL,
+    clue         text NOT NULL
+);
+
 -- Adéquation profil / offre calculée par Claude, gardée pour ne pas la payer deux fois. Elle
 -- vaut pour une version de l'offre et une version du profil : le profil lui-même n'est jamais
 -- stocké ici, seulement son empreinte.
@@ -183,3 +191,5 @@ CREATE TABLE IF NOT EXISTS applications (
     created_at    timestamptz NOT NULL DEFAULT now(),
     updated_at    timestamptz NOT NULL DEFAULT now()
 );
+-- Le jour où l'entreprise a répondu : entretien, proposition ou refus.
+ALTER TABLE applications ADD COLUMN IF NOT EXISTS answered_on date;

@@ -414,6 +414,11 @@
   "label": "yes",
   "by": "claude"
  },
+ "fr-bi__la_bonne_alternance__6a1552b24bd3e45c550dba28": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
  "fr-bi__la_bonne_alternance__6a67ba3a8bbc3358a6794888": {
   "label": "no",
   "by": "claude",
@@ -448,6 +453,11 @@
   "label": "unsure",
   "by": "claude",
   "note": "intitulé « confirmé » pour une alternance"
+ },
+ "fr-bi__la_bonne_alternance__6ae52296ec4f5594ab40d140": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "IA générative avec un peu de Power BI"
  },
  "fr-bi__la_bonne_alternance__6aee5c1bcc766074572b6769": {
   "label": "unsure",
@@ -488,10 +498,20 @@
   "by": "claude",
   "note": "pas le métier demandé"
  },
+ "fr-cyber__france_travail__7988517": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
  "fr-cyber__france_travail__8365186": {
   "label": "no",
   "by": "claude",
   "note": "pas le métier demandé"
+ },
+ "fr-cyber__france_travail__8511029": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
  },
  "fr-cyber__france_travail__8511067": {
   "label": "no",
@@ -503,7 +523,35 @@
   "by": "claude",
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
  },
+ "fr-cyber__la_bonne_alternance__6a45760ac1d729c0b95f4459": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
  "fr-cyber__la_bonne_alternance__6a67ba3a8bbc3358a6794888": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "fr-cyber__la_bonne_alternance__6ab59f2268233dbb8f6aabd2": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "fr-cyber__la_bonne_alternance__6ab6f0a7debdfaef58848889": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "fr-cyber__la_bonne_alternance__6ac422f51778092e497f923c": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "fr-cyber__la_bonne_alternance__6ad0e66007575485f004d6de": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "fr-cyber__la_bonne_alternance__6adbda06ec4f5594ab3cccdc": {
   "label": "no",
   "by": "claude",
   "note": "pas le métier demandé"
@@ -652,6 +700,11 @@
   "label": "yes",
   "by": "claude"
  },
+ "fr-data-analyst__la_bonne_alternance__6abd880bd46e986892b9e15f": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "data engineer, métier voisin"
+ },
  "fr-data-analyst__la_bonne_alternance__6ac02a970d871689a663b203": {
   "label": "no",
   "by": "claude",
@@ -675,6 +728,11 @@
   "by": "claude",
   "note": "intitulé « confirmé » pour une alternance"
  },
+ "fr-data-analyst__la_bonne_alternance__6ae3d128ec4f5594ab40482f": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
  "fr-data-analyst__la_bonne_alternance__6ae91ac6cc766074572b4b53": {
   "label": "no",
   "by": "claude",
@@ -691,6 +749,10 @@
   "note": "underwriter : analyse d'un portefeuille d'assurance plus que data"
  },
  "fr-data-analyst__la_bonne_alternance__6aee5c1bcc766074572b6769": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "fr-data-analyst__la_bonne_alternance__6af251a9cc766074572b76cd": {
   "label": "yes",
   "by": "claude"
  },
@@ -729,6 +791,11 @@
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
  },
  "fr-data-engineer__france_travail__7835577": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "fr-data-engineer__france_travail__7961995": {
   "label": "no",
   "by": "claude",
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
@@ -800,6 +867,11 @@
   "note": "archivage et gestion numérique des données"
  },
  "fr-data-engineer__la_bonne_alternance__6ada878cd61b4915a03d8543": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "fr-data-engineer__la_bonne_alternance__6add2afd2acc1f901467e02a": {
   "label": "no",
   "by": "claude",
   "note": "pas le métier demandé"
@@ -997,11 +1069,20 @@
   "by": "claude",
   "note": "pas le métier demandé"
  },
+ "fr-devops__la_bonne_alternance__6acd5884bd527d1b3c34fc5b": {
+  "label": "yes",
+  "by": "claude"
+ },
  "fr-devops__la_bonne_alternance__6aceaa1f50540abd1eebcf8c": {
   "label": "yes",
   "by": "claude"
  },
  "fr-devops__la_bonne_alternance__6acffb820bdf06aea298239b": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "fr-devops__la_bonne_alternance__6add2afd2acc1f901467e02a": {
   "label": "no",
   "by": "claude",
   "note": "pas le métier demandé"
@@ -1044,12 +1125,21 @@
   "by": "claude",
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
  },
+ "fr-ia__france_travail__215RGTC": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
  "fr-ia__france_travail__216DBQL": {
   "label": "no",
   "by": "claude",
   "note": "pas le métier demandé"
  },
  "fr-ia__france_travail__7032607": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "fr-ia__france_travail__7032624": {
   "label": "yes",
   "by": "claude"
  },
@@ -1128,6 +1218,11 @@
   "by": "claude",
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
  },
+ "fr-ia__france_travail__8520242": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
  "fr-ia__france_travail__8543999": {
   "label": "no",
   "by": "claude",
@@ -1200,6 +1295,11 @@
   "label": "unsure",
   "by": "claude",
   "note": "ingénieur data & IA, pas développeur"
+ },
+ "fr-python__france_travail__6445540": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "langage non précisé"
  },
  "fr-python__france_travail__6930144": {
   "label": "no",
@@ -1389,6 +1489,10 @@
   "by": "claude",
   "note": "pas le métier demandé"
  },
+ "fr-web__france_travail__215KRPT": {
+  "label": "yes",
+  "by": "claude"
+ },
  "fr-web__france_travail__6944004": {
   "label": "no",
   "by": "claude",
@@ -1400,6 +1504,11 @@
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
  },
  "fr-web__france_travail__7702301": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "fr-web__france_travail__7704214": {
   "label": "no",
   "by": "claude",
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
@@ -1450,6 +1559,11 @@
   "by": "claude",
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
  },
+ "fr-web__france_travail__8266846": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
  "fr-web__france_travail__8511191": {
   "label": "no",
   "by": "claude",
@@ -1466,6 +1580,10 @@
   "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
  },
  "fr-web__la_bonne_alternance__6a064773687b65f199a02f5f": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "fr-web__la_bonne_alternance__6a9207295f2fd127163bf07f": {
   "label": "yes",
   "by": "claude"
  },
@@ -1680,6 +1798,11 @@
   "by": "claude",
   "note": "pas le métier demandé"
  },
+ "mulhouse-data__la_bonne_alternance__6acfaa60eb1fb948b46abcf5": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
  "mulhouse-data__la_bonne_alternance__6acfb02922ce23a2ad444bc2": {
   "label": "no",
   "by": "claude",
@@ -1736,6 +1859,11 @@
   "note": "pas le métier demandé"
  },
  "mulhouse-data__la_bonne_alternance__6ae99cc2d94d2b5dcef65cd2": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "mulhouse-data__la_bonne_alternance__6ae99cc4c0c4cc24550aea57": {
   "label": "no",
   "by": "claude",
   "note": "pas le métier demandé"

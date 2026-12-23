@@ -41,6 +41,16 @@ def test_sending_dates_the_application_and_plans_the_follow_up(conn):
     assert a.follow_up_on is None and a.notes == "Entretien mardi"  # an answer came
 
 
+def test_the_first_reply_dates_the_answer(conn):
+    a = db.add_application(conn, company="ACME", status="sent", applied_on=date(2026, 9, 1))
+    assert a.answered_on is None
+    a = db.update_application(conn, a.id, status="interview", answered_on=date(2026, 9, 10))
+    a = db.update_application(conn, a.id, status="rejected")
+    assert a.answered_on == date(2026, 9, 10)  # the first reply, not the last
+    assert db.update_application(conn, a.id, status="sent").answered_on is None  # a mistake undone
+    assert db.update_application(conn, a.id, status="offer").answered_on == date.today()
+
+
 def test_dates_set_by_the_student_are_kept(conn):
     sent = date(2026, 10, 1)
     a = db.add_application(conn, company="ACME", status="sent", applied_on=sent)

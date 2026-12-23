@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from datetime import datetime
 
 import truststore
 from dotenv import load_dotenv
@@ -239,6 +240,7 @@ def cmd_index(args) -> None:
     from .embed import Embedder, offer_text
 
     conn = _connect()
+    print(f"{db.mark_schools(conn)} nouvelles offres publiées par une école pour sa formation.")
     todo = db.offers_to_embed(conn)
     if not todo:
         print("Toutes les offres sont déjà indexées.")
@@ -371,16 +373,18 @@ def _eval_setup(args):
     return queries, towns, profile, rewriters, Embedder(), Reranker()
 
 
-def _collect_all(conn, queries, towns, profile, rewriters, embedder, reranker, depth=50):
+def _collect_all(
+    conn, queries, towns, profile, rewriters, embedder, reranker, depth=50, as_of=None
+):
     """Every configuration: those without rewriting once, the others once per model."""
     from .evaluate import CONFIGS, collect
 
     plain = [c for c in CONFIGS if not CONFIGS[c][1]]
     rewritten = [c for c in CONFIGS if CONFIGS[c][1]]
-    found = collect(conn, queries, towns, embedder, reranker, None, profile, plain, depth)
+    found = collect(conn, queries, towns, embedder, reranker, None, profile, plain, depth, as_of)
     for label, rewriter in rewriters.items():
         part = collect(
-            conn, queries, towns, embedder, reranker, rewriter, profile, rewritten, depth
+            conn, queries, towns, embedder, reranker, rewriter, profile, rewritten, depth, as_of
         )
         found = found.merged(part.renamed(label) if len(rewriters) > 1 else part)
     return found
@@ -409,22 +413,32 @@ def cmd_eval_pool(args) -> None:
 def cmd_eval_score(args) -> None:
     from pathlib import Path
 
-    from .evaluate import calibration, load_labels, score, to_markdown, withdrawn
+    from .evaluate import calibration, load_labels, paired_gain, score, to_markdown, withdrawn
     from .pipeline import CONFIDENCE
 
     queries, towns, profile, rewriters, embedder, reranker = _eval_setup(args)
     conn = _connect()
     labels = load_labels(Path(args.labels))
-    gone = withdrawn(conn, [q.id for q in queries]) & set(labels)
+    gone = set() if args.as_of else withdrawn(conn, [q.id for q in queries]) & set(labels)
     labels = {k: v for k, v in labels.items() if k not in gone}
     if gone:
         print(f"{len(gone)} jugements ignorés : offres retirées depuis par l'employeur.\n")
-    found = _collect_all(conn, queries, towns, profile, rewriters, embedder, reranker)
+    found = _collect_all(
+        conn, queries, towns, profile, rewriters, embedder, reranker, as_of=args.as_of
+    )
     rankings = found.rankings
     unjudged = {k for per_q in rankings.values() for r in per_q.values() for k in r[:10]} - set(
         labels
     )
     print(to_markdown(score(rankings, labels)))
+    steps = ["hybride", "hybride + re-ranking", "hybride + re-ranking + écoles"]
+    print("\nGain de nDCG@10 par étape, sur les mêmes demandes (intervalle à 95 %) :")
+    for before, after in zip(steps, steps[1:], strict=False):
+        mean, low, high, better, equal, worse = paired_gain(rankings, labels, before, after)
+        print(
+            f"  {after} : {mean:+.2f} [{low:+.2f} ; {high:+.2f}], "
+            f"{better} demandes meilleures, {equal} égales, {worse} moins bonnes"
+        )
     cal = calibration(found.rerank, found.best, labels)
     if cal.rows:
         print(f"\nSeuil de confiance (re-ranking), actuellement {CONFIDENCE} :")
@@ -719,6 +733,11 @@ def main(argv: list[str] | None = None) -> None:
             p.add_argument("--sheets", default="eval/sheets", help="fiches à juger, en aveugle")
         else:
             p.add_argument("--labels", default="eval/labels.json")
+            p.add_argument(
+                "--as-of",
+                type=datetime.fromisoformat,
+                help="mesurer sur les offres en ligne à cette date (celle des jugements)",
+            )
 
     p = ev.add_parser("page", help="la page de jugement à l'aveugle, à ouvrir dans le navigateur")
     p.add_argument("--sheets", default="eval/sheets")

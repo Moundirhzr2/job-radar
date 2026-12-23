@@ -1,4 +1,4 @@
-"""The full retrieval pipeline: rewrite -> hybrid search -> re-rank -> confidence check.
+"""The full retrieval pipeline: rewrite -> hybrid search -> re-rank -> schools -> confidence.
 
 Each stage can be switched off, which is what the evaluation uses to measure what each one
 brings (ablation).
@@ -7,7 +7,8 @@ brings (ablation).
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import datetime
 
 import psycopg
 
@@ -35,6 +36,17 @@ class Results:
     best_score: float | None
 
 
+def demote_schools(candidates: Sequence[Candidate]) -> list[Candidate]:
+    """An offer posted by a school for its own programme cannot be an answer for a student
+    enrolled elsewhere, however well it reads: its score is scaled under the confidence
+    threshold, so it stays visible, among the less convincing ones."""
+    scaled = [
+        replace(c, extra=c.extra | {"rerank": c.extra["rerank"] * CONFIDENCE}) if c.school else c
+        for c in candidates
+    ]
+    return sorted(scaled, key=lambda c: -c.extra["rerank"])
+
+
 def find(
     conn: psycopg.Connection,
     request: str,
@@ -50,6 +62,8 @@ def find(
     pool: int = 100,
     top_k: int = 50,
     limit: int = 20,
+    schools_last: bool = True,
+    as_of: datetime | None = None,
 ) -> Results:
     rewritten = rewriter(request, profile) if rewriter else None
     text = rewritten.semantic_query if rewritten else request
@@ -58,10 +72,12 @@ def find(
         kinds = tuple(Kind(k) for k in rewritten.kinds)
     query = SearchQuery(text, latitude, longitude, radius_km, keywords, tuple(kinds))
     vector = embedder.query(text) if mode != "fulltext" else None
-    candidates = search(conn, query, vector, mode=mode, pool=pool, limit=top_k)
+    candidates = search(conn, query, vector, mode=mode, pool=pool, limit=top_k, as_of=as_of)
     best = None
     if reranker and candidates:
         candidates = rerank(candidates, text, reranker, top_k)
+        if schools_last:
+            candidates = demote_schools(candidates)
         best = candidates[0].extra["rerank"]
     confident = bool(candidates) and (best is None or best >= CONFIDENCE)
     return Results(query, rewritten, candidates[:limit], confident, best)

@@ -18,7 +18,7 @@ from collections.abc import Callable
 
 from .fit import offer_text
 from .models import Kind
-from .pipeline import CONFIDENCE
+from .pipeline import CONFIDENCE, demote_schools
 from .rerank import rerank
 from .rewrite import RewrittenQuery
 from .search import SearchQuery, search
@@ -94,6 +94,15 @@ def explain(
     for i, c in enumerate(ranked[:shown], 1):
         moved = c.extra["hybrid_rank"]
         out.append(f"| {i} | {_offer(c)} | {c.extra['rerank']:.2f} | {moved} |")
+    schools = [c for c in ranked if c.school]
+    ranked = demote_schools(ranked)
+    out += [
+        "",
+        f"{len(schools)} des {len(ranked)} offres relues sont publiées par une école pour sa "
+        f"propre formation ; elles passent sous le seuil. Nouvelle n° 1 : {_offer(ranked[0])}."
+        if schools
+        else "Aucune offre publiée par une école pour sa propre formation.",
+    ]
     best = ranked[0].extra["rerank"] if ranked else None
     verdict = (
         "rien de convaincant : le radar le dit au lieu de proposer une mauvaise offre"
