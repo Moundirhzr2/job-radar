@@ -8,7 +8,7 @@ Personal project · Moundir Houazar · M1 Computer Science and Mobility, Univers
 
 ![Home page: France drawn in dots, one per area that is hiring, from the real offers](docs/home.png)
 
-**29,000 offers** · **local LLM**, no API key · **re-ranking on the GPU** · **measured on 426 judgments**
+**33,000 offers** · **local LLM**, no API key · **re-ranking on the GPU** · **measured on 571 judgments**
 
 </div>
 
@@ -64,7 +64,23 @@ What each step brings, with a 95% interval (paired bootstrap over the requests):
 - **Rewriting with a small local model hurts,** so it is off by default.
 - **Threshold:** requests with an answer peaked at 0.66 or more, the one without never passed 0.29. 0.4 sits between.
 
-**Read 0.91 with care.** I wrote the school rules after reading these same judgments, so the score is optimistic. On 75 other offers, 29 of the 30 marked ads were right and 6 school ads out of 45 unmarked offers were missed; I then added those cases to the rules. Nine requests remain a small set, and the last 27 offers were not judged blind.
+### Does it hold on requests it has never seen?
+
+I wrote the school rules after reading the judgments above, so 0.91 could be flattering. To check, eight new requests (Java, mobile, networks, embedded, data scientist, IT project manager, software testing, IT support) were committed before any result, and the search was not changed afterwards. Their 145 offers were judged blind, without knowing which configuration had found them.
+
+| Configuration | nDCG@10 | MRR@10 | P@10 |
+|---|---:|---:|---:|
+| keywords only | 0.16 | 0.16 | 0.22 |
+| vectors only | 0.51 | 0.49 | 0.16 |
+| hybrid | 0.52 | 0.51 | 0.14 |
+| hybrid + re-ranking | 0.65 | 0.66 | 0.24 |
+| **hybrid + re-ranking + school filter (default)** | **0.90** | **0.90** | **0.31** |
+
+- **The ranking holds:** 0.90 against 0.91. The school filter brings +0.26 [+0.07; +0.46] and never makes a request worse.
+- **Re-ranking is not proven here:** +0.12 [-0.26; +0.48], better on 5 requests, worse on 2.
+- **The threshold does not hold as well:** the only right data scientist offer scored 0.18, under the 0.4 limit, and the mobile request, which has no answer, reached 0.44.
+
+**The limits:** an LLM made these 145 judgments, the same one that helped write the rules. Three of the requests have a single relevant offer, and mobile has none, so it does not count in the averages. Recall is left out: only the top 10 of each configuration was judged.
 
 ### The generation
 
@@ -84,7 +100,7 @@ Speed also came from the card: left alone, Ollama kept 14 of 33 layers on the GP
 ## What it does
 
 - **The map of what is hiring:** apprenticeships from France Travail and La bonne alternance (Hellowork, APEC, Meteojob…) across France, with or without a radius.
-- **The hidden market:** 8,600 companies that take apprentices in computing without an offer, each with a link to apply.
+- **The hidden market:** 10,600 companies that take apprentices in computing without an offer, each with a link to apply.
 - **My CV against an offer:** covered, to confirm, missing, and a weekend project for the main gaps.
 - **A draft to the recruiter,** written in the offer's language; I read it, edit it and send it myself.
 - **The same search on LinkedIn, Welcome to the Jungle, HelloWork and Indeed,** as prefilled links opened in my browser: the radar never reads those sites.

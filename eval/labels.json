@@ -2003,5 +2003,708 @@
   "label": "unsure",
   "by": "claude",
   "note": "formation bureautique, 16 h par semaine, horaires non précisés : à toi de trancher"
+ },
+ "ho-java__france_travail__9962061": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-java__la_bonne_alternance__6b24ef6ec1b7c9a2b4a8f526": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-java__france_travail__216VMLP": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-java__la_bonne_alternance__6b08ba0601bbb0090c4b3dfd": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "développeur, langage non précisé"
+ },
+ "ho-java__france_travail__9103953": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-java__france_travail__9101100": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-java__france_travail__216BGDW": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-java__france_travail__216YWRV": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-java__france_travail__9849851": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-java__france_travail__8471898": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-java__la_bonne_alternance__6aefbb748c2c54da513c7207": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-java__france_travail__9962045": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-java__france_travail__9869860": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-java__france_travail__9869422": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-java__france_travail__8511042": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-java__france_travail__212ZCBN": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-java__france_travail__8471865": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-java__france_travail__8544021": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__la_bonne_alternance__6b006f20879ca39b3c0bd590": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__france_travail__8097979": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__8567908": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__8976329": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__9665761": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__la_bonne_alternance__6af21cb595ab384728befdea": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__france_travail__9176644": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__9271910": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__9526837": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__8816842": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__france_travail__217BPFB": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__france_travail__9103953": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__france_travail__8919280": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__france_travail__9147546": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__la_bonne_alternance__6b0768c501bbb0090c4b3805": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__france_travail__8511176": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__8689712": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__216GWHP": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-mobile__france_travail__9699608": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__france_travail__9476896": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-mobile__la_bonne_alternance__6b2642a4ec80293a23cba65f": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-reseau__france_travail__9929291": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-reseau__france_travail__9370187": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__9370183": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__8510980": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__217DDHP": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__8544040": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__216VVGQ": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "support plutôt qu'administration systèmes et réseaux"
+ },
+ "ho-reseau__france_travail__8161007": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__8510958": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__la_bonne_alternance__6b188c2a2cebe08e43e78e3e": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-reseau__la_bonne_alternance__6b25051cc1b7c9a2b4a900ca": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-reseau__france_travail__214JRSH": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-reseau__la_bonne_alternance__6b254057ec80293a23cb7803": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-reseau__france_travail__9238859": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__9699669": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__9147756": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__9798076": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-reseau__france_travail__0022651": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-embarque__france_travail__9383076": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-embarque__france_travail__9665761": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-embarque__france_travail__9637981": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-embarque__france_travail__8816842": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "banc de test électronique plutôt que logiciel embarqué"
+ },
+ "ho-embarque__france_travail__9215637": {
+  "label": "no",
+  "by": "claude",
+  "note": "stage, pas une alternance"
+ },
+ "ho-embarque__france_travail__9176644": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-embarque__france_travail__8689712": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-embarque__france_travail__8510919": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-embarque__la_bonne_alternance__6b0768c501bbb0090c4b3805": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-embarque__la_bonne_alternance__6b07ee859d3bbf8c2262bd7c": {
+  "label": "no",
+  "by": "claude",
+  "note": "stage, pas une alternance"
+ },
+ "ho-embarque__france_travail__9275029": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-embarque__france_travail__9383507": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-embarque__france_travail__7627183": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-embarque__france_travail__9667977": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-embarque__france_travail__8778330": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "banc de test électronique plutôt que logiciel embarqué"
+ },
+ "ho-embarque__france_travail__9274940": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-datasci__la_bonne_alternance__6b04c57ade83093b496ebfc1": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-datasci__france_travail__9555013": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__france_travail__217YCDW": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-datasci__france_travail__8511143": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__france_travail__9375014": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-datasci__france_travail__8511081": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__france_travail__8097980": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__france_travail__9288167": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-datasci__france_travail__9220113": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__france_travail__8916974": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__france_travail__8799665": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__la_bonne_alternance__6ae5218b1b7811ea8d939f24": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "analyse spatiale et statistique plutôt que data science"
+ },
+ "ho-datasci__france_travail__9547861": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-datasci__france_travail__0022622": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__la_bonne_alternance__6a1552b24bd3e45c550dba28": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-datasci__france_travail__9191943": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-datasci__la_bonne_alternance__6b11f4884ff2f5008fffd7d7": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "data engineering plutôt que data science"
+ },
+ "ho-datasci__la_bonne_alternance__6b04c57ade83093b496ebfc0": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-datasci__france_travail__9476885": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-po__la_bonne_alternance__6b16e0fc2f2b03e46c9663b5": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-po__france_travail__9137118": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-po__france_travail__8402307": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-po__france_travail__9649808": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "projets e-commerce plutôt qu'informatiques"
+ },
+ "ho-po__france_travail__8547024": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-po__france_travail__9176640": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-po__france_travail__9632353": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-po__la_bonne_alternance__6b1a819c7350239bcf4517aa": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-po__france_travail__9063022": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-po__france_travail__8022559": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-po__france_travail__8917317": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-po__france_travail__9685240": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-po__france_travail__216CPDL": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-po__france_travail__8514694": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-po__france_travail__9147512": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-po__la_bonne_alternance__6b16cf862cebe08e43e78a18": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "pilotage de portefeuille de projets plutôt qu'informatique"
+ },
+ "ho-po__france_travail__9701523": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-po__france_travail__216NYDY": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-po__france_travail__9699677": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-test__france_travail__9186692": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-test__la_bonne_alternance__6b2642a4ec80293a23cba65f": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-test__france_travail__9637981": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-test__france_travail__8878981": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-test__france_travail__8745618": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-test__france_travail__9701325": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-test__france_travail__8855197": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-test__france_travail__8816842": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-test__france_travail__9274315": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-test__france_travail__8022586": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-test__france_travail__8726760": {
+  "label": "unsure",
+  "by": "claude",
+  "note": "recette d'un outil, une partie seulement du poste"
+ },
+ "ho-test__france_travail__9147512": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-test__france_travail__9667977": {
+  "label": "no",
+  "by": "claude",
+  "note": "copie sans nom d'une annonce d'ISCOD : il faudrait s'y inscrire"
+ },
+ "ho-test__la_bonne_alternance__6b1a819c7350239bcf4517aa": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-test__france_travail__216XTMM": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-test__france_travail__8778330": {
+  "label": "no",
+  "by": "claude",
+  "note": "pas le métier demandé"
+ },
+ "ho-support__france_travail__9535094": {
+  "label": "no",
+  "by": "claude",
+  "note": "stage, pas une alternance"
+ },
+ "ho-support__la_bonne_alternance__6b0768c501bbb0090c4b3806": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-support__france_travail__215WWST": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__la_bonne_alternance__6afb8f5bed6b081e27617b5f": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-support__france_travail__9218003": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-support__france_travail__9101006": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__france_travail__7664978": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__france_travail__8919894": {
+  "label": "no",
+  "by": "claude",
+  "note": "stage, pas une alternance"
+ },
+ "ho-support__france_travail__8614669": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__la_bonne_alternance__6abedd19d46e986892bf537d": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-support__france_travail__217MWFM": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__france_travail__9798073": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__france_travail__9101007": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__france_travail__8999831": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__france_travail__217JZGG": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__france_travail__9026435": {
+  "label": "no",
+  "by": "claude",
+  "note": "offre d'une école pour sa propre formation : il faudrait s'y inscrire"
+ },
+ "ho-support__france_travail__217JTJR": {
+  "label": "yes",
+  "by": "claude"
+ },
+ "ho-support__la_bonne_alternance__6b23b0e2c1b7c9a2b4a8923c": {
+  "label": "yes",
+  "by": "claude"
  }
 }

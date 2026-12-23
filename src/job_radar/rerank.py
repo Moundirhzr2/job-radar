@@ -10,6 +10,7 @@ fine for this non-commercial project, to revisit for any commercial use).
 
 from __future__ import annotations
 
+import gc
 import math
 from collections.abc import Sequence
 from dataclasses import replace
@@ -42,6 +43,11 @@ class Reranker:
         self._model = TextCrossEncoder(
             model, specific_model_path=str(local_model_dir(description)), providers=providers(gpu)
         )
+
+    def release(self) -> None:
+        """Give the card back, for the local LLM that comes next. Last use of this object."""
+        self._model = None
+        gc.collect()
 
     def scores(self, query: str, documents: Sequence[str]) -> list[float]:
         """Relevance between 0 and 1 (the model's logits through a sigmoid)."""

@@ -398,7 +398,7 @@ def cmd_eval_pool(args) -> None:
 
     queries, towns, profile, rewriters, embedder, reranker = _eval_setup(args)
     found = _collect_all(
-        _connect(), queries, towns, profile, rewriters, embedder, reranker, args.depth
+        _connect(), queries, towns, profile, rewriters, embedder, reranker, args.depth, args.as_of
     )
     to_judge = pool(found.rankings, found.items, args.depth)
     Path(args.out).write_text(json.dumps(to_judge, ensure_ascii=False, indent=1) + "\n", "utf-8")
@@ -783,11 +783,11 @@ def main(argv: list[str] | None = None) -> None:
             p.add_argument("--sheets", default="eval/sheets", help="fiches à juger, en aveugle")
         else:
             p.add_argument("--labels", default="eval/labels.json")
-            p.add_argument(
-                "--as-of",
-                type=datetime.fromisoformat,
-                help="mesurer sur les offres en ligne à cette date (celle des jugements)",
-            )
+        p.add_argument(
+            "--as-of",
+            type=datetime.fromisoformat,
+            help="les offres en ligne à cette date (celle des jugements)",
+        )
 
     p = ev.add_parser("page", help="la page de jugement à l'aveugle, à ouvrir dans le navigateur")
     p.add_argument("--sheets", default="eval/sheets")

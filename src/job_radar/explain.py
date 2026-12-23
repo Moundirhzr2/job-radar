@@ -119,6 +119,8 @@ def explain(
         top = ranked[0]
         text = offer_text(top.title, top.company, top.city, top.kinds, top.weekly_hours,
                           top.description)  # fmt: skip
+        if hasattr(reranker, "release"):
+            reranker.release()  # the search is over, and the card is small
         t = clock()
         fit = analyse(text, profile)
         reqs = fit.requirements
