@@ -1,0 +1,10 @@
+[
+  {"id": "ho-java", "label": "Développeur Java", "request": "apprentissage développeur Java Spring Boot", "town": "Mulhouse", "radius_km": 20000},
+  {"id": "ho-mobile", "label": "Développeur mobile", "request": "je cherche une alternance pour créer des applis mobiles Android ou iOS", "town": "Mulhouse", "radius_km": 20000},
+  {"id": "ho-reseau", "label": "Réseaux et systèmes", "request": "alternance administrateur systèmes et réseaux", "town": "Mulhouse", "radius_km": 20000},
+  {"id": "ho-embarque", "label": "Systèmes embarqués", "request": "alternance ingénieur logiciel embarqué C C++", "town": "Mulhouse", "radius_km": 20000},
+  {"id": "ho-datasci", "label": "Data scientist", "request": "master en apprentissage data scientist, statistiques et modèles prédictifs", "town": "Mulhouse", "radius_km": 20000},
+  {"id": "ho-po", "label": "Chef de projet IT", "request": "alternance chef de projet informatique ou product owner", "town": "Mulhouse", "radius_km": 20000},
+  {"id": "ho-test", "label": "Test logiciel", "request": "alternance testeur logiciel, automatisation des tests, QA", "town": "Mulhouse", "radius_km": 20000},
+  {"id": "ho-support", "label": "Support informatique", "request": "apprenti technicien support informatique helpdesk", "town": "Mulhouse", "radius_km": 20000}
+]
