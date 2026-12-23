@@ -6,6 +6,7 @@
   - Text goes in through text nodes only: offers and the AI's answers are never parsed as HTML.
 */
 import { LANGS, LOCALES, MESSAGES } from "./i18n.js";
+import { countTo, Halftone, playList, reducedMotion, snapshotList, swapView } from "./motion.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const NB = " ";
@@ -19,11 +20,11 @@ const STATUSES = ["to_apply", "sent", "followed_up", "interview", "offer", "reje
 const SLIDER_RADIUS = 30; // where the slider starts when no radius is chosen
 const FRANCE_BOUNDS = [[41.3, -5.2], [51.1, 9.6]]; // metropolitan France
 const LIST_STEP = 60;
+const SEARCH_LIMIT = 20;
 const UNDO_MS = 6000;
 const SKELETON_DELAY = 200; // a skeleton that flashes for 50 ms is worse than none
 const KM_PER_DEGREE = 111.195; // along a meridian, on Leaflet's sphere
 const WORLD = [[85, -180], [85, 180], [-85, 180], [-85, -180]];
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 // --- storage: conveniences only, the page works without it ------------------------------------
 
@@ -137,17 +138,21 @@ function commit(push = false) {
 }
 
 function restoreLast() {
-  if (location.search) return;
+  if (location.search) return; // "?home=1" too: the brand leads to the home page
   const last = local.get("last");
   if (typeof last === "string" && last) history.replaceState(null, "", `?${last}`);
 }
 
 function navigate(changes, { push = false } = {}) {
   const before = { ...state };
+  const wasHome = isHome();
   Object.assign(state, changes);
   commit(push);
-  render(before);
+  if (before.view !== state.view || wasHome !== isHome()) swapView(() => render(before));
+  else render(before);
 }
+
+const isHome = () => state.view === "radar" && !state.town;
 
 const sameTown = (a, b) => (!a && !b) || (Boolean(a) && Boolean(b) && a.lat === b.lat && a.lon === b.lon);
 
@@ -442,6 +447,7 @@ function cancel(res) {
 
 const data = {
   coverage: resource(),
+  density: resource(),
   radar: resource(),
   employers: resource(),
   search: resource(),
@@ -481,17 +487,13 @@ function listed(id) {
 
 function ensureData() {
   if (state.offer) ensureOffer(state.offer);
-  if (!state.town) {
-    loadCoverage();
-    return;
-  }
   if (data.radar.key !== radarKey()) loadRadar();
   if (data.employers.key !== areaKey()) loadEmployers();
   if (state.q && data.search.key !== searchKey()) runSearch();
 }
 
 function refresh() {
-  if (state.view !== "radar") return;
+  if (state.view !== "radar" || isHome()) return;
   renderPanel();
   drawMarkers();
 }
@@ -506,19 +508,8 @@ function retry(res) {
 }
 
 function loadCoverage() {
-  if (data.coverage.key) return;
-  load(data.coverage, "all", (signal) => api("/api/coverage", { signal }), () => {
-    if (state.town || state.view !== "radar") return;
-    renderPanel();
-    drawMarkers();
-    const towns = data.coverage.value ?? [];
-    if (towns.length) {
-      map.fitBounds(L.latLngBounds(towns.map((town) => [town.lat, town.lon])).pad(0.3), {
-        maxZoom: 10,
-        animate: !reducedMotion.matches,
-      });
-    }
-  });
+  if (!data.density.key) load(data.density, "all", (signal) => api("/api/density", { signal }), renderHome);
+  if (!data.coverage.key) load(data.coverage, "all", (signal) => api("/api/coverage", { signal }), renderHome);
 }
 
 function loadRadar() {
@@ -572,12 +563,18 @@ function runSearch(force = false) {
   // order replaces it when the re-ranker has reread every offer. One after the other, so the
   // request is rewritten once (the server keeps the rewrite).
   const search = async (signal) => {
-    const quick = await api(`/api/search?${params}&rerank=false`, { signal });
+    const quick = await api(`/api/search?${params}&rerank=false&limit=50`, { signal });
+    const before = new Map(quick.results.map((result, index) => [result.id, index]));
+    quick.results = quick.results.slice(0, SEARCH_LIMIT);
     if (data.search.key === key && data.search.loading) {
       Object.assign(data.search, { value: { ...quick, preliminary: true }, valueKey: key });
       refresh();
     }
-    return api(`/api/search?${params}`, { signal });
+    const final = await api(`/api/search?${params}&limit=${SEARCH_LIMIT}`, { signal });
+    final.results.forEach((result, index) => {
+      result.up = (before.get(result.id) ?? index) - index; // places won by the re-ranker
+    });
+    return final;
   };
   load(data.search, key, search, () => {
     setSearchBusy(false);
@@ -808,15 +805,38 @@ function pingArea(lat, lon, radius) {
   setTimeout(() => marker.remove(), 1300);
 }
 
+/* The beam that turns around the town while the server searches. */
+let sweep = null;
+function drawSweep() {
+  const on = Boolean(state.q) && data.search.loading && !reducedMotion.matches;
+  if (on === Boolean(sweep)) return;
+  sweep?.remove();
+  sweep = null;
+  if (!on) return;
+  const size = 2 * Math.max(map.getSize().x, map.getSize().y);
+  sweep = L.marker([state.town.lat, state.town.lon], {
+    icon: L.divIcon({ className: "sweep", html: h("span"), iconSize: [size, size] }),
+    interactive: false,
+    keyboard: false,
+    zIndexOffset: -2000,
+  }).addTo(map);
+}
+
+/* Pins appear once per list, not at every redraw. */
+let popped = "";
+function popOnce(key) {
+  const fresh = popped !== key;
+  popped = key;
+  return fresh;
+}
+
 function drawMarkers() {
   if (!map) return;
   for (const name of ["hiring", "places", "results"]) layers[name].clearLayers();
   pinElements.clear();
   if (state.view !== "radar") return;
-  if (!state.town) {
-    drawCoverage();
-    return;
-  }
+  if (!state.town) return;
+  drawSweep();
   if (state.q) {
     if (data.search.valueKey === searchKey()) drawResults(data.search.value.results);
     else drawPlaces({ faded: true });
@@ -834,21 +854,6 @@ function pinIcon(element, size) {
 function tip(marker, text, height) {
   marker.bindTooltip(h("span", {}, text), { direction: "top", offset: [0, -Math.round(height / 2) - 2], opacity: 1 });
   return marker;
-}
-
-function drawCoverage() {
-  for (const town of data.coverage.value ?? []) {
-    const size = Math.round(Math.min(44, 20 + 6 * Math.log2(town.count)));
-    const name = cityName(town.city);
-    const marker = L.marker([town.lat, town.lon], {
-      icon: pinIcon(h("span", { class: "pin" }, num(town.count)), [size, size]),
-      keyboard: false,
-      riseOnHover: true,
-    });
-    tip(marker, `${name}${NB}: ${counted("u.offer", town.count)}`, size);
-    marker.on("click", () => chooseTown({ name, lat: town.lat, lon: town.lon }));
-    marker.addTo(layers.places);
-  }
 }
 
 /* Points closer than CLUSTER_PX on screen merge into one pin, recomputed at every zoom: the
@@ -899,7 +904,11 @@ function clusterLabel(cluster) {
 function drawPlaces({ faded = false } = {}) {
   const radar = data.radar.value;
   if (!radar) return;
-  for (const cluster of clusters(radar.places)) {
+  const pop = !faded && popOnce(data.radar.valueKey);
+  const all = clusters(radar.places);
+  const away = (cluster) => map.distance([cluster.lat, cluster.lon], [state.town.lat, state.town.lon]);
+  const farthest = pop ? Math.max(1, ...all.map(away)) : 1;
+  for (const cluster of all) {
     const single = cluster.count === 1;
     const size = single ? 22 : Math.round(Math.min(40, 20 + 5 * Math.log2(cluster.count)));
     const selected = state.offer
@@ -907,9 +916,10 @@ function drawPlaces({ faded = false } = {}) {
       : Boolean(state.place) && cluster.places.some((place) => cityKey(place.city) === state.place);
     const element = h(
       "span",
-      { class: classes("pin", single && "dot", cluster.townCentre && "approx", selected && "selected", faded && "faded") },
+      { class: classes("pin", single && "dot", cluster.townCentre && "approx", selected && "selected", faded && "faded", pop && "pop") },
       single ? "" : num(cluster.count),
     );
+    if (pop) element.style.animationDelay = `${Math.round((550 * away(cluster)) / farthest)}ms`;
     const label = clusterLabel(cluster);
     const marker = L.marker([cluster.lat, cluster.lon], {
       icon: pinIcon(element, [size, size]),
@@ -1017,6 +1027,7 @@ function hiringPopup(employer) {
 }
 
 function drawResults(results) {
+  const pop = popOnce(`${searchKey()}|${Boolean(data.search.value.preliminary)}`);
   const groups = new Map();
   results.forEach((result, index) => {
     if (result.lat == null || result.lon == null) return;
@@ -1029,7 +1040,8 @@ function drawResults(results) {
     const label = ranks.length <= 2 ? ranks.join(", ") : `${ranks[0]}, ${ranks[1]} +${num(ranks.length - 2)}`;
     const selected = items.some((item) => item.result.id === state.offer);
     const weak = items.every((item) => item.result.weak);
-    const element = h("span", { class: classes("result-pin", weak && "weak", selected && "selected") }, label);
+    const element = h("span", { class: classes("result-pin", weak && "weak", selected && "selected", pop && "pop") }, label);
+    element.style.animationDelay = `${items[0].rank * 35}ms`;
     const { result } = items[0];
     const marker = L.marker([result.lat, result.lon], {
       icon: pinIcon(element, [Math.max(24, 14 + 7 * label.length), 24]),
@@ -1098,7 +1110,7 @@ let focusTitleNext = false;
 const panelScroll = new Map();
 
 function renderPanel() {
-  if (state.view !== "radar") return;
+  if (state.view !== "radar" || isHome()) return;
   clearTimeout(panelTimer);
   let mode;
   let nodes;
@@ -1107,9 +1119,6 @@ function renderPanel() {
     mode = `offer:${state.offer}`;
     nodes = detailView();
     busy = data.offer.loading;
-  } else if (!state.town) {
-    mode = "start";
-    nodes = startView();
   } else if (state.q) {
     mode = `search:${searchKey()}`;
     nodes = searchView();
@@ -1134,11 +1143,14 @@ function setPanel(mode, nodes, busy) {
   const changed = mode !== previous;
   if (changed) panelScroll.set(previous, body.scrollTop);
   body.setAttribute("aria-busy", String(busy));
+  const shot = snapshotList(body);
   body.replaceChildren(...[nodes].flat(Infinity).filter(Boolean));
   if (changed) {
     panelMode = mode;
     body.scrollTop = mode.startsWith("offer:") ? 0 : panelScroll.get(mode) ?? 0;
   }
+  const opened = mode.startsWith("offer:");
+  playList(body, shot, changed ? (opened ? "forward" : previous.startsWith("offer:") ? "back" : "enter") : "same");
   const title = $("#detail-title");
   if (!mode.startsWith("offer:")) focusTitleNext = false;
   if (focusTitleNext && title) {
@@ -1183,43 +1195,40 @@ function errorBox(error, title, onRetry) {
   );
 }
 
-function startView() {
+/* No town yet: France drawn by its offers. A dot, a chip or a name opens the radar there. */
+function renderHome() {
+  if (!isHome()) return;
+  const { total, cells } = data.density.value ?? {};
+  if (total !== undefined) countTo($("#home-count"), total, num);
+  if (cells) halftone.setCells(cells);
   const towns = data.coverage.value ?? [];
-  return h(
-    "div",
-    { class: "empty enter" },
-    icon("map-pin"),
-    h("h2", {}, t("onboarding.title")),
-    h("p", {}, t("onboarding.text")),
-    towns.length
+  $("#home-towns").replaceChildren(
+    ...towns.map((town) =>
+      h(
+        "li",
+        {},
+        h(
+          "button",
+          { type: "button", class: "chip", onclick: () => chooseTown({ name: cityName(town.city), lat: town.lat, lon: town.lon }) },
+          h("span", {}, cityName(town.city)),
+          h("span", { class: "facts", "aria-hidden": "true" }, num(town.count)),
+          h("span", { class: "sr-only" }, `, ${counted("u.offer", town.count)}`),
+        ),
+      ),
+    ),
+  );
+  const error = data.coverage.error ?? data.density.error;
+  const empty = $("#home-empty");
+  empty.hidden = !error && (towns.length > 0 || !data.coverage.value);
+  empty.replaceChildren(
+    ...(error
       ? [
-          h("p", {}, t("onboarding.loaded")),
-          h(
-            "ul",
-            { class: "towns-loaded" },
-            towns.map((town) =>
-              h(
-                "li",
-                {},
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    class: "btn",
-                    "data-key": `start-${cityKey(town.city)}`,
-                    onclick: () => chooseTown({ name: cityName(town.city), lat: town.lat, lon: town.lon }),
-                  },
-                  h("span", {}, cityName(town.city)),
-                  h("span", { class: "facts", "aria-hidden": "true" }, num(town.count)),
-                  h("span", { class: "sr-only" }, `, ${counted("u.offer", town.count)}`),
-                ),
-              ),
-            ),
-          ),
+          errorBox(error, null, () => {
+            for (const res of [data.coverage, data.density]) Object.assign(res, { key: null, error: null });
+            loadCoverage();
+          }),
         ]
-      : data.coverage.value
-        ? [h("p", {}, t("onboarding.none")), command("radar francetravail --town Mulhouse")]
-        : null,
+      : [h("p", {}, t("onboarding.none")), command("radar francetravail --town Mulhouse")]),
   );
 }
 
@@ -1273,7 +1282,7 @@ function tabs() {
     );
   return h(
     "div",
-    { class: "segmented", role: "group", "aria-label": t("tabs.label") },
+    { class: "segmented", "data-slide": state.tab, role: "group", "aria-label": t("tabs.label") },
     tab("offers", t("tab.offers"), data.radar.value?.count),
     tab("employers", t("tab.employers"), employers ? employers.hiring.length + employers.digital.length : null),
   );
@@ -1396,7 +1405,16 @@ function offerRow(offer, { rank = null, weak = false } = {}) {
         "span",
         { class: "line" },
         offer.kinds.map(tag),
+        offer.school ? h("span", { class: "tag" }, t("offer.school")) : null,
         h("span", { class: "facts" }, km(offer.distance_km)),
+        offer.up > 0
+          ? h(
+              "span",
+              { class: "up", title: counted("rank.up", offer.up) },
+              h("span", { "aria-hidden": "true" }, `↑${num(offer.up)}`),
+              h("span", { class: "sr-only" }, counted("rank.up", offer.up)),
+            )
+          : null,
         offer.weekly_hours ? h("span", { class: "facts" }, hours(offer.weekly_hours)) : null,
         offer.published_at ? h("span", { class: "facts" }, published(offer.published_at)) : null,
       ),
@@ -1584,6 +1602,16 @@ function elsewhereView() {
   );
 }
 
+/* Where the search is: the hybrid answer first, then the re-ranker. */
+function stages(current) {
+  const step = (key, index) =>
+    h("li", { class: classes(index < current && "done", index === current && "now") }, t(key));
+  return [
+    h("ol", { class: "stages", "aria-hidden": "true" }, ["search.stage.hybrid", "search.stage.rerank"].map(step)),
+    current > 0 ? h("p", { class: "sr-only", role: "status" }, t("search.refining")) : null,
+  ];
+}
+
 function searchView() {
   const res = data.search;
   const value = res.valueKey === searchKey() ? res.value : null;
@@ -1593,15 +1621,15 @@ function searchView() {
     }
     return [
       searchHead(null),
-      elsewhereView(),
+      stages(0),
       skeleton(state.rewrite ? t("search.loadingRewrite") : t("search.loading")),
     ];
   }
-  const nodes = [searchHead(value), elsewhereView()];
+  const nodes = [searchHead(value)];
   if (value.preliminary) {
     nodes.push(
       res.loading
-        ? h("p", { class: "busy-note", role: "status" }, t("search.refining"))
+        ? stages(1)
         : h("div", { class: "notice warn" }, h("p", {}, t("search.refineFailed"))),
     );
   }
@@ -1644,6 +1672,7 @@ function searchView() {
       h("ul", { class: "rows" }, weak.map((item) => offerRow(item.result, { rank: item.rank, weak: true }))),
     );
   }
+  nodes.push(elsewhereView());
   return nodes;
 }
 
@@ -2140,6 +2169,13 @@ function updateDueBadge() {
   badge.replaceChildren(num(due), h("span", { class: "sr-only" }, ` ${t("u.followUpWord", { n: due })}`));
 }
 
+/* Days between sending and the reply, or until today while waiting; null when not sent. */
+function daysOf(app) {
+  if (!app.applied_on) return null;
+  return Math.max(0, daysAgo(app.applied_on) - (app.answered_on ? daysAgo(app.answered_on) : 0));
+}
+
+/* The figures, then one dot per application: solid once sent, coloured once answered. */
 function renderSummary() {
   const element = $("#summary");
   const apps = liveApps();
@@ -2148,12 +2184,41 @@ function renderSummary() {
     return;
   }
   const s = statsOf(apps);
-  const parts = [h("strong", {}, counted("u.sent", s.sent))];
-  if (s.sent) parts.push(", ", counted("u.answer", s.answered), s.rate === null ? "" : ` (${fmt.percent.format(s.rate)})`);
-  parts.push(".");
-  if (s.by.to_apply) parts.push(" ", counted("u.toSend", s.by.to_apply), ".");
-  if (s.due) parts.push(" ", h("span", { class: "alert" }, counted("u.followUp", s.due)), ".");
-  element.replaceChildren(...parts);
+  const delays = apps.filter((app) => app.answered_on && app.applied_on).map(daysOf);
+  const mean = delays.length ? Math.round(delays.reduce((sum, days) => sum + days, 0) / delays.length) : null;
+  const stat = (key, value, bright = false) =>
+    h("div", { class: classes("stat", bright && "bright") }, h("dt", {}, t(`stat.${key}`)), h("dd", {}, value));
+  const order = (app) => ["offer", "interview", "rejected", "followed_up", "sent", "to_apply", "dropped"].indexOf(app.status);
+  const dots = [...apps].sort((a, b) => order(a) - order(b));
+  element.replaceChildren(
+    h(
+      "dl",
+      { class: "stats" },
+      stat("sent", num(s.sent)),
+      stat("answered", num(s.answered), s.answered > 0),
+      stat("rate", s.rate === null ? "—" : fmt.percent.format(s.rate)),
+      stat("waiting", num(s.by.sent + s.by.followed_up)),
+      stat("delay", mean === null ? "—" : t("stat.days", { n: num(mean) })),
+    ),
+    h(
+      "ul",
+      { class: "dots" },
+      dots.map((app) => {
+        const label = `${app.company || t("app.unknownCompany")}${NB}: ${t(`status.${app.status}`)}`;
+        return h("li", {}, h("a", { href: `#app-${app.id}`, class: `dot s-${app.status}`, title: label, "aria-label": label, onclick: (event) => goToApp(event, app.id) }));
+      }),
+    ),
+  );
+}
+
+function goToApp(event, id) {
+  if (!plainClick(event)) return;
+  event.preventDefault();
+  const row = $(`#app-${id}`);
+  const group = row?.closest("details.group");
+  if (group) group.open = true;
+  row?.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
+  row?.querySelector("button, a, summary")?.focus({ preventScroll: true });
 }
 
 function renderTracker() {
@@ -2192,10 +2257,10 @@ function trackerEmpty() {
 
 function trackerGroups(apps) {
   const groups = [
+    ["answers", (app) => app.status === "interview" || app.status === "offer"],
     ["due", (app) => isDue(app)],
     ["to_apply", (app) => app.status === "to_apply"],
     ["waiting", (app) => app.status === "sent" || app.status === "followed_up"],
-    ["answers", (app) => app.status === "interview" || app.status === "offer"],
     ["closed", (app) => app.status === "rejected" || app.status === "dropped"],
   ];
   const placed = new Set();
@@ -2222,6 +2287,21 @@ function trackerGroups(apps) {
     }
   }
   return nodes;
+}
+
+// What can happen next, one click each.
+const NEXT = {
+  to_apply: ["sent"],
+  sent: ["interview", "offer", "rejected", "followed_up"],
+  followed_up: ["interview", "offer", "rejected"],
+  interview: ["offer", "rejected"],
+};
+const openApps = new Set(); // applications whose details are open
+
+function waitText(app) {
+  const days = daysOf(app);
+  if (app.answered_on) return days === null ? t("app.replied") : counted("app.repliedIn", days);
+  return ["sent", "followed_up"].includes(app.status) && days !== null ? counted("app.waiting", days) : null;
 }
 
 function appRow(app) {
@@ -2274,6 +2354,23 @@ function appRow(app) {
     },
   });
   const company = app.company || t("app.unknownCompany");
+  const details = h(
+    "details",
+    { class: "app-more", open: openApps.has(id) },
+    h("summary", { "data-key": `more-${id}` }, t("app.details")),
+    h(
+      "div",
+      { class: "app-fields" },
+      field(t("field.status"), status),
+      field(t("app.applied"), date("applied_on", "applied")),
+      field(t("app.answered"), date("answered_on", "answered")),
+      field(t("app.followUp"), date("follow_up_on", "follow")),
+      field(t("app.channel"), text("channel", "placeholder.channel")),
+      field(t("app.contact"), text("contact", "placeholder.contact")),
+      field(t("app.notes"), notes, true),
+    ),
+  );
+  details.addEventListener("toggle", () => openApps[details.open ? "add" : "delete"](id));
   return h(
     "li",
     { class: "app", id: `app-${id}`, "data-id": id },
@@ -2285,6 +2382,8 @@ function appRow(app) {
       h(
         "div",
         { class: "app-tags" },
+        h("span", { class: `tag s-${app.status}` }, t(`status.${app.status}`)),
+        waitText(app) ? h("span", { class: "facts" }, waitText(app)) : null,
         app.offer_id && app.offer_open === false ? h("span", { class: "tag closed" }, t("app.closedOffer")) : null,
         app.offer_id ? null : h("span", { class: "tag" }, t("app.spontaneous")),
       ),
@@ -2292,18 +2391,24 @@ function appRow(app) {
         "div",
         { class: "app-links" },
         app.offer_id ? appLink({ view: "radar", offer: app.offer_id, app: null }, t("app.openOffer")) : null,
-        externalLink(app.url, app.offer_id ? t("app.sourcePage") : t("employers.page")),
+        app.url ? externalLink(app.url, app.offer_id ? t("app.sourcePage") : t("employers.page")) : null,
       ),
     ),
     h(
       "div",
-      { class: "app-fields" },
-      field(t("field.status"), status),
-      field(t("app.applied"), date("applied_on", "applied")),
-      field(t("app.followUp"), date("follow_up_on", "follow")),
-      field(t("app.channel"), text("channel", "placeholder.channel")),
-      field(t("app.contact"), text("contact", "placeholder.contact")),
-      field(t("app.notes"), notes, true),
+      { class: "app-next", role: "group", "aria-label": t("field.status") },
+      (NEXT[app.status] ?? []).map((next) =>
+        h(
+          "button",
+          {
+            type: "button",
+            class: classes("btn", next === "sent" && "primary"),
+            "data-key": `mark-${next}-${id}`,
+            onclick: () => saveApp(id, { status: next }, saved, true),
+          },
+          t(`mark.${next}`),
+        ),
+      ),
     ),
     h(
       "div",
@@ -2322,6 +2427,7 @@ function appRow(app) {
         icon("trash"),
       ),
     ),
+    details,
   );
 }
 
@@ -2481,8 +2587,13 @@ function applyLanguage() {
   if (data.search.loading) setSearchBusy(true);
 }
 
+const townForm = $("#town-form");
+
 function syncControls() {
-  document.body.dataset.view = state.view;
+  document.body.dataset.view = isHome() ? "home" : state.view;
+  // One town field: large on the home page, in the bar everywhere else.
+  const place = isHome() ? $("#town-slot") : $(".bar");
+  if (townForm.parentElement !== place) place.insertBefore(townForm, isHome() ? null : $(".radius"));
   const town = $("#town");
   if (document.activeElement !== town) town.value = state.town?.name ?? "";
   $("#radius").value = String(state.radius ?? SLIDER_RADIUS);
@@ -2509,7 +2620,7 @@ function syncControls() {
 }
 
 function showRadius(radius) {
-  $("#radius-out").textContent = radius === null ? "—" : km(radius);
+  $("#radius-out").textContent = radius === null ? "" : km(radius);
   $("#radius").setAttribute(
     "aria-valuetext",
     radius === null ? t("radius.france") : t("radius.valuetext", { n: num(radius) }),
@@ -2529,13 +2640,23 @@ function render(before = {}) {
   syncControls();
   updateTitle();
   const tracker = state.view === "tracker";
-  $("#view-radar").hidden = tracker;
+  const home = isHome();
+  $("#view-home").hidden = !home;
+  $("#view-radar").hidden = tracker || home;
   $("#view-tracker").hidden = !tracker;
   if (tracker) {
+    halftone.stop();
     if (before.view !== "tracker" && !data.apps.loading) loadApplications();
     renderTracker();
     return;
   }
+  if (home) {
+    loadCoverage();
+    renderHome();
+    halftone.start();
+    return;
+  }
+  halftone.stop();
   map.invalidateSize({ pan: false });
   const areaChanged = !sameTown(before.town, state.town) || before.radius !== state.radius;
   if (areaChanged || needsFit || languageChanged || before.view === "tracker") {
@@ -2650,6 +2771,12 @@ function wireControls() {
     navigate({ q: text, offer: null }, { push: true });
   });
 
+  $("#brand").addEventListener("click", (event) => {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    if (!isHome()) navigate({ view: "radar", town: null, q: "", offer: null, place: "", app: null }, { push: true });
+  });
+
   for (const [selector, view] of [["#tab-radar", "radar"], ["#tab-tracker", "tracker"]]) {
     $(selector).addEventListener("click", (event) => {
       if (!plainClick(event)) return;
@@ -2674,7 +2801,7 @@ function wireControls() {
     const typing = event.target.closest?.("input, textarea, select, [contenteditable]");
     if (event.key === "/" && !typing && state.view === "radar") {
       event.preventDefault();
-      q.focus();
+      (isHome() ? townInput : q).focus();
     } else if (event.key === "Escape" && !typing && state.offer && state.view === "radar" && !$(".leaflet-popup")) {
       event.preventDefault();
       closeOffer();
@@ -2684,7 +2811,7 @@ function wireControls() {
   window.addEventListener("popstate", () => {
     const before = { ...state };
     readUrl();
-    render(before);
+    swapView(() => render(before));
   });
   window.addEventListener("beforeunload", (event) => {
     if (dirty.size === 0) return;
@@ -2717,6 +2844,7 @@ function wireSpontaneousForm() {
         body: {
           company: name,
           status: form.elements.status.value,
+          ...(form.elements.applied_on.value ? { applied_on: form.elements.applied_on.value } : {}),
           channel: form.elements.channel.value.trim(),
           contact: form.elements.contact.value.trim(),
           notes: form.elements.notes.value.trim(),
@@ -2735,7 +2863,15 @@ function wireSpontaneousForm() {
   });
 }
 
+let halftone = null;
+
 function init() {
+  halftone = new Halftone($("#halftone"), {
+    onHover: (cell) => {
+      $("#readout").textContent = cell ? `${cityName(cell.city)}  ${num(cell.count)}` : "";
+    },
+    onPick: (cell) => chooseTown({ name: cityName(cell.city), lat: cell.town[0], lon: cell.town[1] }),
+  });
   restoreLast();
   readUrl();
   setFormats();
