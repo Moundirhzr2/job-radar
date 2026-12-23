@@ -22,7 +22,7 @@
   <rect x="304" y="96" width="220" height="130" rx="12" fill="#ffffff" stroke="#11161c"/>
   <text x="322" y="124" font-size="15" font-weight="700" fill="#11161c">PostgreSQL 17 · Docker</text>
   <text x="322" y="148" font-size="13" fill="#33404c">PostGIS · real distances</text>
-  <text x="322" y="168" font-size="13" fill="#33404c">pgvector · 33,000 vectors</text>
+  <text x="322" y="168" font-size="13" fill="#33404c">pgvector · 21,000 vectors</text>
   <text x="322" y="188" font-size="13" fill="#33404c">French full-text search</text>
   <text x="322" y="212" font-size="12" fill="#c2185f">refreshed every night</text>
   <text x="336" y="250" font-size="12" fill="#5a6672">e5-large on the GPU: 10 offers/s</text>

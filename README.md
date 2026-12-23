@@ -8,7 +8,7 @@ Personal project · Moundir Houazar · M1 Computer Science and Mobility, Univers
 
 ![Home page: France drawn in dots, one per area that is hiring, from the real offers](docs/home.png)
 
-**33,000 offers** · **local LLM**, no API key · **re-ranking on the GPU** · **measured on 571 judgments**
+**21,000 live offers** · **local LLM**, no API key · **re-ranking on the GPU** · **measured on 571 judgments**
 
 </div>
 
@@ -80,7 +80,7 @@ I wrote the school rules after reading the judgments above, so 0.91 could be fla
 - **Re-ranking is not proven here:** +0.12 [-0.26; +0.48], better on 5 requests, worse on 2.
 - **The threshold does not hold as well:** the only right data scientist offer scored 0.18, under the 0.4 limit, and the mobile request, which has no answer, reached 0.44.
 
-**The limits:** an LLM made these 145 judgments, the same one that helped write the rules. Three of the requests have a single relevant offer, and mobile has none, so it does not count in the averages. Recall is left out: only the top 10 of each configuration was judged.
+**The limits:** an LLM made these 145 judgments, the same one that helped write the rules. Three of the requests have a single relevant offer, and mobile has none, so it does not count in the averages. Recall is left out: only the top 10 of each configuration was judged. The search ran over 33,809 offers, just before a refresh removed 12,669 that were no longer online, 6 of the 22 relevant ones among them.
 
 ### The generation
 
