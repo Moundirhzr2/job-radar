@@ -18,6 +18,7 @@ import hashlib
 import re
 import unicodedata
 from collections.abc import Callable
+from itertools import dropwhile
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, create_model
@@ -42,7 +43,15 @@ ALIASES = [
     {"powerbi", "power bi"},
     {"bac+4", "bac+5", "master"},
     {"genai", "ia generative", "generative ai"},
+    {"llm", "llms", "modele de langage", "modeles de langage", "large language models"},
 ]
+# An offer without any of these words has no optional skill, whatever the model says.
+OPTIONAL = re.compile(
+    r"\b(un|les|serai(en)?t un|des) plus\b|\bideal|\bappreci|\bsouhait|\batouts?\b|\bbonus\b"
+    r"|\bfacultati|\boption|\bserait\b|\bnice to have\b|\bprefer|\ba plus\b|\bdesirable\b"
+)
+# A degree is no weekend project: when the CV does not name it, the student confirms or not.
+DEGREE = re.compile(r"\b(bac\+\d|master|mastere|licence|bachelor|bts|dut|diplome|ecoles? d ing)")
 # Words that name no skill by themselves: they never prove that two texts match.
 EMPTY_WORDS = (
     "a au aux avec bonne bonnes bon connaissance connaissances competence competences d dans de "
@@ -81,7 +90,8 @@ LANGUAGE = {
 }
 
 
-VERSION = hashlib.sha256((ASK + MATCH).encode()).hexdigest()[:8]
+RULES = "2"  # raise it when the matching rules below change: older answers are then set aside
+VERSION = hashlib.sha256((ASK + MATCH + RULES).encode()).hexdigest()[:8]
 
 
 class Asked(BaseModel):
@@ -110,15 +120,18 @@ def _plain(text: str) -> str:
     text = unicodedata.normalize("NFKD", text.casefold())
     text = "".join(c for c in text if not unicodedata.combining(c))
     text = re.sub(r"\bbac\s*\+\s*(\d)", r"bac+\1", text)
+    text = re.sub(r"\btableaux? de bord\b", "dashboard", text)  # not Tableau, the software
     # "+" and "#" stay: C, C++ and C# are three skills, and "bac+5" is a degree
     return " ".join(re.findall(r"[a-z0-9]+(?:[+#]+[0-9]*)?", text))
 
 
 def _names(skill: str) -> set[str]:
     plain = _plain(skill)
-    bare = " ".join(w for w in plain.split() if w not in EMPTY)  # "maîtrise de SQL" is SQL
+    # "maîtrise de SQL" is SQL, but a "modèle de langage" is no "modèle": only the start goes
+    bare = " ".join(dropwhile(EMPTY.__contains__, plain.split()))
     names = {plain, bare} - {""}
-    if degree := re.search(r"\b(master|bac\+[45])", plain):  # "master 1 ou 2", "bac+4/5 en data"
+    # "master 1 ou 2", "bac+4/5 en data"; "master 2" alone is not shown by a master 1
+    if degree := re.search(r"\b(master(?! 2)|bac\+[45])", plain):
         names.add(degree[1])
     return names.union(*(group for group in ALIASES if names & group))
 
@@ -147,7 +160,10 @@ def keep(asked: list[Asked], offer: dict[str, str]) -> list[Asked]:
     """What the offer really writes, once each, with the line that writes it."""
     kept: list[Asked] = []
     seen: set[str] = set()
+    optional = OPTIONAL.search(_plain(" ".join(offer.values())))
     for item in asked:
+        if not optional:
+            item = item.model_copy(update={"level": "required"})
         names = _names(item.skill)
         if not _words(item.skill) or names & seen:
             continue
@@ -218,7 +234,9 @@ def analyse(
             suggestion=None,
         )
         requirements.append(requirement)
-        if not where:
+        if not where and DEGREE.search(_plain(item.skill)):
+            requirement.status = "to_confirm"
+        elif not where:
             left.append(requirement)
 
     if on_partial and requirements:

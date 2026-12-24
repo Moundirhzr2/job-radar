@@ -159,6 +159,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
   .btn, .chip, input[type="search"], input[type="text"], input[type="date"], input:not([type]), select { min-height: 42px; }
 }
 
+/* --- public demo ----------------------------------------------------------------------- */
+.demo-note { display: none; margin: 0; padding: 8px 16px; background: var(--ink); color: var(--canvas); text-align: center; }
+.demo-note a, .demo-note a:hover { color: inherit; text-decoration-color: currentColor; }
+.demo-note a:focus-visible { outline-color: currentColor; }
+body[data-demo] .demo-note { display: block; }
+body[data-demo] :is(.add-spontaneous, .search .check, .segmented, .app-next, .app-side, .app-more) { display: none; }
+
 /* --- top bar --------------------------------------------------------------------------- */
 .bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;

@@ -166,6 +166,15 @@ To see the traces: `docker compose --profile trace up -d`, set `OTEL_EXPORTER_OT
 
 `scripts\install-refresh-task.ps1` refreshes everything every night at 4:00. Other commands: `radar search`, `radar explain`, `radar fit`, `radar draft`, `radar eval pool | page | import | score | fit | agent | agent-runs`.
 
+### The demo, in one container
+
+```bash
+docker build -f demo/Dockerfile -t job-radar-demo .
+docker run --rm -p 127.0.0.1:7860:7860 job-radar-demo     # http://127.0.0.1:7860
+```
+
+The same search, on 77 invented offers and an invented CV: no key, no graphics card, no personal data. The two models run in their published 8-bit versions, 0.9 GB instead of 3.4: on 12 requests, the first offer stayed the same 10 times. The analyses were written in advance by the local model. Visitors can change nothing, and the demo refuses to start on a database that holds real offers.
+
 ## Rules
 
 Official APIs and data published by the companies only. No scraping of job boards or LinkedIn, no collection of personal email addresses, `robots.txt` respected. Nothing is invented on a CV and nothing is sent automatically: the tool prepares, I apply. The CV stays in `data/`, outside the repository.
@@ -176,7 +185,7 @@ Official APIs and data published by the companies only. No scraping of job board
 docker compose up -d --wait && uv run pytest
 ```
 
-198 tests: the sources and their failures, the hours rules for student jobs, the hybrid SQL search on a real PostgreSQL, the re-ranking, the school rules, the reply tracker, the local LLM against a fake Ollama server, the quote checks, the MCP tools and the agent loop with a scripted model, the web API and the evaluation. GitHub Actions runs them on every push.
+205 tests: the sources and their failures, the hours rules for student jobs, the hybrid SQL search on a real PostgreSQL, the re-ranking, the school rules, the reply tracker, the local LLM against a fake Ollama server, the quote checks, the MCP tools and the agent loop with a scripted model, the web API and the evaluation. GitHub Actions runs them on every push.
 
 ## Files
 
@@ -194,6 +203,7 @@ docker compose up -d --wait && uv run pytest
 | `src/job_radar/telemetry.py` | OpenTelemetry traces: durations and tokens, never the texts |
 | `src/job_radar/evaluate.py`, `judge_page.*` | pooling, blind judging page, nDCG / MRR / P@10 / recall |
 | `src/job_radar/web/` | FastAPI and the page (Leaflet map, French and English) |
+| `src/job_radar/demo/`, `demo/` | the public demo: invented data, its container |
 | `eval/` | the requests and the judgments, with who judged and why |
 | `DESIGN.md` | the interface: colours, type, motion |
 | `PLAN.md` | product, sources, decisions and roadmap (in French) |

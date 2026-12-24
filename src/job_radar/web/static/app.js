@@ -65,6 +65,9 @@ const state = {
   app: null, // application to bring into view in the tracker
 };
 
+/* The public demo: invented offers, nothing can be written (see job_radar/demo). */
+const DEMO = document.body.hasAttribute("data-demo");
+
 function browserLang() {
   for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language]) {
     const base = String(tag || "").toLowerCase().split("-")[0];
@@ -210,7 +213,7 @@ const kindsText = (kinds) =>
   fmt.list.format(kinds.map((kind) => kindName(kind).toLocaleLowerCase(LOCALES[state.lang])));
 const hours = (n) => t("fmt.hours", { n: num(n) });
 const romeName = (code) => (known(`rome.${code}`) ? t(`rome.${code}`) : code);
-const frenchSource = (item) => (item?.source === "france_travail" ? "fr" : null);
+const frenchSource = (item) => (["france_travail", "demo"].includes(item?.source) ? "fr" : null);
 
 function localDate(iso) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
@@ -1305,7 +1308,7 @@ function offersView() {
     offers.length === 0
       ? noOffers()
       : [cities.size > 1 ? placeFilter(cities, place, offers.length) : null, batched(shown, offerRow)],
-    h("p", { class: "sources" }, t("sources")),
+    h("p", { class: "sources" }, t(DEMO ? "demo.note" : "sources")),
   ];
 }
 
@@ -1491,7 +1494,7 @@ function employersView() {
           batched(digital, (company) => employerRow(company, tracked, false)),
         ]
       : null,
-    h("p", { class: "sources" }, t("sources")),
+    h("p", { class: "sources" }, t(DEMO ? "demo.note" : "sources")),
   ];
 }
 
@@ -1723,10 +1726,10 @@ function detailView() {
         offer.closed ? h("span", { class: "tag closed" }, t("detail.closed")) : null,
       ),
       offer.closed ? h("div", { class: "notice warn" }, h("p", {}, t("detail.closedNotice"))) : null,
-      h("div", { class: "actions" }, sourceLink(offer), trackOfferControl(offer)),
+      DEMO ? null : h("div", { class: "actions" }, sourceLink(offer), trackOfferControl(offer)),
       descriptionSection(offer, french),
       fitSection(offer),
-      draftSection(offer),
+      DEMO ? null : draftSection(offer),
     ),
   ];
 }
@@ -1812,7 +1815,7 @@ function fitSection(offer) {
   const entry = fits.get(`${offer.id}|${state.lang}`);
   const nodes = [h("h3", { id: "fit-title", tabindex: "-1" }, t("fit.title"))];
   if (!entry || entry.status === "error") {
-    nodes.push(h("p", { class: "hint" }, t("fit.hint")));
+    nodes.push(h("p", { class: "hint" }, t(DEMO ? "demo.fit" : "fit.hint")));
     if (entry) nodes.push(errorBox(entry.error, null, null));
     nodes.push(
       h(
@@ -1901,6 +1904,7 @@ function fitResult(fit, offer, partial = false) {
     }
   }
   if (partial) return nodes;
+  if (DEMO) return [...nodes, h("p", { class: "hint" }, t("demo.fit"))];
   nodes.push(
     h("p", { class: "hint" }, fit.cached ? t("fit.cached") : t("fit.saved")),
     h(
@@ -2403,7 +2407,7 @@ function appRow(app) {
         "div",
         { class: "app-links" },
         app.offer_id ? appLink({ view: "radar", offer: app.offer_id, app: null }, t("app.openOffer")) : null,
-        app.url ? externalLink(app.url, app.offer_id ? t("app.sourcePage") : t("employers.page")) : null,
+        app.url && !DEMO ? externalLink(app.url, app.offer_id ? t("app.sourcePage") : t("employers.page")) : null,
       ),
     ),
     h(

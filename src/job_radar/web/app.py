@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pgvector.psycopg import register_vector
 from psycopg_pool import ConnectionPool
@@ -141,6 +141,8 @@ class Services:
     analyse: Callable[..., object] = _analyse  # (offer, profile, lang, on_partial)
     draft: Callable[[str, str, str], object] = _draft
     allows_ai_input: Callable[[str], bool] = field(default_factory=_allows_ai_input)
+    top_k: int = 50  # offers the re-ranker reads
+    demo: bool = False  # the public demo (job_radar.demo): nothing can be written
 
     def profile(self) -> str:
         if self.profile_path and self.profile_path.exists():
@@ -325,6 +327,11 @@ def create_app(services: Services | None = None) -> FastAPI:
     async def traced(request: Request, call_next):
         if not request.url.path.startswith("/api/"):
             return await call_next(request)
+        # Everyone shares the demo's database: only the stored analyses answer a POST.
+        writes = request.method not in ("GET", "HEAD") and not request.url.path.endswith("/fit")
+        if services.demo and writes:
+            detail = {"code": "demo_read_only", "message": "La démo est en lecture seule."}
+            return JSONResponse({"detail": detail}, 403)
         caller = propagate.extract(request.headers)
         with tracer.start_as_current_span(request.method, context=caller) as span:
             response = await call_next(request)
@@ -512,6 +519,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             rewriter=rewriter,
             reranker=services.reranker() if rerank else None,
             limit=limit,
+            top_k=services.top_k,
         )
         if for_ai:
             results.candidates = [c for c in results.candidates if not refuses_ai(c.source, c.url)]
@@ -615,6 +623,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         o = stored_offer(conn, offer_id)
         profile = profile_for_claude(o)
         key = (offer_id, lang)
+        again = again and not services.demo
 
         def analyse(text, prof, lang):
             def first_step(fit):
@@ -626,6 +635,8 @@ def create_app(services: Services | None = None) -> FastAPI:
         try:
             result, cached = fit_offer(conn, o, profile, analyse, again=again, lang=lang)
         except Exception as exc:
+            if services.demo:
+                raise fail(404, "demo_no_fit", "Pas d'analyse préparée pour cette offre.") from exc
             raise fail(502, "fit_failed", f"Analyse impossible ({type(exc).__name__}).") from exc
         finally:
             partial_fits.pop(key, None)
@@ -685,7 +696,8 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @app.get("/", include_in_schema=False)
     def index():
-        return FileResponse(STATIC / "index.html")
+        page = (STATIC / "index.html").read_text(encoding="utf-8")
+        return HTMLResponse(page.replace("<body ", "<body data-demo ") if services.demo else page)
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
     return app

@@ -2,6 +2,7 @@
 
 from job_radar import local_fit
 from job_radar.fit import check
+from job_radar.local_fit import says
 
 OFFER = (
     "Titre : Alternance data\nEntreprise : X\n\nVous maîtrisez Python et SQL.\n"
@@ -14,14 +15,14 @@ def number(lines, text):
     return next(key for key, line in lines.items() if text in line)
 
 
-def fake(asked, related=()):
+def fake(asked, related=(), offer=OFFER):
     """Answers like the model would, through the schema built for this offer."""
     calls = []
 
     def parse(model, output, system, content, client, more=False):
         calls.append(content)
         if len(calls) == 1:
-            lines = local_fit.numbered(OFFER, "O")
+            lines = local_fit.numbered(offer, "O")
             rows = [
                 {"skill": s, "line": number(lines, where), "level": level}
                 for s, where, level in asked
@@ -46,6 +47,25 @@ def test_a_skill_matches_whole_words_and_other_names_only():
     assert not local_fit.says("Python, C++, JavaScript", "C")
     assert not local_fit.says("Python, C++, JavaScript", "Java")
     assert not local_fit.supported("Vous maîtrisez Python", "maîtrise des outils")
+
+
+def test_look_alikes_are_not_the_skill():
+    # each one was counted as acquired on the demo's CV
+    assert not says("Un tableau de bord Power BI de cinq pages", "Tableau")
+    assert says("Data : SQL, Tableau", "Tableau")
+    assert says("Création de dashboards", "dashboards") and says("dashboard", "tableaux de bord")
+    assert not says("Erreur mesurée par le modèle", "expérience avec un modèle de langage")
+    assert says("Assistant bâti sur un LLM", "modèle de langage")
+    assert not says("Master 1 Informatique, en cours", "Master 2")
+    assert says("Master 1 Informatique, en cours", "Master 1 ou 2")
+    assert says("Langages : SQL", "maîtrise de SQL")
+
+
+def test_a_skill_is_optional_only_when_the_offer_says_so():
+    asked = [local_fit.Asked(skill="SQL", line="O1", level="nice_to_have")]
+    level = lambda offer: local_fit.keep(asked, {"O1": offer})[0].level  # noqa: E731
+    assert level("Outils : SQL et Power BI.") == "required"
+    assert level("SQL serait un plus.") == "nice_to_have"
 
 
 def test_the_offer_is_read_without_the_cv_and_inventions_are_dropped():
@@ -73,6 +93,14 @@ def test_the_offer_is_read_without_the_cv_and_inventions_are_dropped():
     assert (
         fit.summary == "Ton CV nomme 2 des 4 compétences demandées. À travailler en premier : SQL."
     )
+
+
+def test_a_degree_the_cv_does_not_name_is_no_weekend_project():
+    offer = "Data\n\nProfil : Master 2."
+    parse, calls = fake([("Master 2", "Master 2", "required")], offer=offer)
+    fit = local_fit.analyse(offer, "Licence 3", "ollama:x", parse=parse)
+    assert [r.status for r in fit.requirements] == ["to_confirm"]
+    assert len(calls) == 1 and fit.projects == []
 
 
 def test_nothing_left_to_ask_means_one_call():

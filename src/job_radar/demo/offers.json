@@ -1,0 +1,1011 @@
+[
+ {
+  "id": "demo-001",
+  "title": "Alternance Data analyst (H/F)",
+  "company": "Brumelin Logistique",
+  "city": "Paris",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Brumelin Logistique transporte des colis pour des commerçants de toute la région.\n\nMissions : Tu construis les tableaux de bord suivis par les équipes métier, tu écris les requêtes qui les alimentent et tu expliques les écarts observés chaque mois.\n\nOutils et compétences : SQL et Power BI.\n\nProfil : Bac +4 ou +5 en données, statistiques ou informatique. À l'aise pour présenter un résultat à l'oral.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-002",
+  "title": "Alternance Data analyst (H/F)",
+  "company": "Orvane Énergie",
+  "city": "Bordeaux",
+  "lat": 44.8378,
+  "lon": -0.5792,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Orvane Énergie exploite des parcs solaires et suit leur production heure par heure.\n\nMissions : Tu construis les tableaux de bord suivis par les équipes métier, tu écris les requêtes qui les alimentent et tu expliques les écarts observés chaque mois.\n\nOutils et compétences : SQL, Python (pandas) et Tableau.\n\nProfil : Bac +4 ou +5 en données, statistiques ou informatique. À l'aise pour présenter un résultat à l'oral.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-003",
+  "title": "Alternance Data analyst (H/F)",
+  "company": "Tilloy Santé",
+  "city": "Nice",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Tilloy Santé édite un logiciel de rendez-vous pour les cabinets médicaux.\n\nMissions : Tu construis les tableaux de bord suivis par les équipes métier, tu écris les requêtes qui les alimentent et tu expliques les écarts observés chaque mois.\n\nOutils et compétences : Excel avancé, SQL et Looker Studio.\n\nProfil : Bac +4 ou +5 en données, statistiques ou informatique. À l'aise pour présenter un résultat à l'oral.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-004",
+  "title": "Alternance Data analyst (H/F)",
+  "company": "Mercadelle",
+  "city": "Strasbourg",
+  "lat": 48.5734,
+  "lon": 7.7521,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Mercadelle vend des fournitures de bureau en ligne.\n\nMissions : Tu construis les tableaux de bord suivis par les équipes métier, tu écris les requêtes qui les alimentent et tu expliques les écarts observés chaque mois.\n\nOutils et compétences : SQL, Power BI et DAX.\n\nProfil : Bac +4 ou +5 en données, statistiques ou informatique. À l'aise pour présenter un résultat à l'oral.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-005",
+  "title": "Alternance Data engineer (H/F)",
+  "company": "Kerluno Assurances",
+  "city": "Grenoble",
+  "lat": 45.1885,
+  "lon": 5.7245,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Kerluno Assurances assure des particuliers et des petites entreprises.\n\nMissions : Tu développes les pipelines qui collectent et nettoient les données, tu les testes et tu surveilles leur exécution quotidienne.\n\nOutils et compétences : Python, Airflow et PostgreSQL.\n\nProfil : Master en informatique ou école d'ingénieurs. Bases solides en programmation et en bases de données.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-006",
+  "title": "Alternance Data engineer (H/F)",
+  "company": "Ferrigan Rail",
+  "city": "Paris",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Ferrigan Rail entretient du matériel ferroviaire.\n\nMissions : Tu développes les pipelines qui collectent et nettoient les données, tu les testes et tu surveilles leur exécution quotidienne.\n\nOutils et compétences : Python, Spark et Azure.\n\nProfil : Master en informatique ou école d'ingénieurs. Bases solides en programmation et en bases de données.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-007",
+  "title": "Alternance Data engineer (H/F)",
+  "company": "Pavoline",
+  "city": "Bordeaux",
+  "lat": 44.8378,
+  "lon": -0.5792,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Pavoline fabrique des emballages en carton recyclé.\n\nMissions : Tu développes les pipelines qui collectent et nettoient les données, tu les testes et tu surveilles leur exécution quotidienne.\n\nOutils et compétences : dbt, SQL et Snowflake.\n\nProfil : Master en informatique ou école d'ingénieurs. Bases solides en programmation et en bases de données.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-008",
+  "title": "Alternance Data engineer (H/F)",
+  "company": "Solvange Mobilité",
+  "city": "Nice",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Solvange Mobilité gère des vélos et des trottinettes en libre-service.\n\nMissions : Tu développes les pipelines qui collectent et nettoient les données, tu les testes et tu surveilles leur exécution quotidienne.\n\nOutils et compétences : Python, Kafka et Docker.\n\nProfil : Master en informatique ou école d'ingénieurs. Bases solides en programmation et en bases de données.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-009",
+  "title": "Alternance Data scientist (H/F)",
+  "company": "Ateliers Quintrel",
+  "city": "Nantes",
+  "lat": 47.2184,
+  "lon": -1.5536,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Ateliers Quintrel usine des pièces de précision pour l'aéronautique.\n\nMissions : Tu prépares les jeux de données, tu entraînes des modèles de prévision et tu mesures leur fiabilité avant toute mise en service.\n\nOutils et compétences : Python, scikit-learn et SQL.\n\nProfil : Bac +5 en mathématiques appliquées, statistiques ou science des données.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-010",
+  "title": "Alternance Data scientist (H/F)",
+  "company": "Banque Morvelle",
+  "city": "Grenoble",
+  "lat": 45.1885,
+  "lon": 5.7245,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Banque Morvelle accompagne des artisans et des commerçants.\n\nMissions : Tu prépares les jeux de données, tu entraînes des modèles de prévision et tu mesures leur fiabilité avant toute mise en service.\n\nOutils et compétences : Python, PyTorch et MLflow.\n\nProfil : Bac +5 en mathématiques appliquées, statistiques ou science des données.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-011",
+  "title": "Alternance Data scientist (H/F)",
+  "company": "Lumirec Studio",
+  "city": "Paris",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Lumirec Studio conçoit des sites et des applications pour des associations.\n\nMissions : Tu prépares les jeux de données, tu entraînes des modèles de prévision et tu mesures leur fiabilité avant toute mise en service.\n\nOutils et compétences : R, Python et séries temporelles.\n\nProfil : Bac +5 en mathématiques appliquées, statistiques ou science des données.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-012",
+  "title": "Alternance Développeur IA générative (H/F)",
+  "company": "Coopérative Halvetin",
+  "city": "Rennes",
+  "lat": 48.1173,
+  "lon": -1.6778,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Coopérative Halvetin collecte et transforme les céréales de ses adhérents.\n\nMissions : Tu réalises un assistant interne qui répond à partir de nos documents : découpage, recherche sémantique, génération avec citations et mesure de la qualité.\n\nOutils et compétences : Python, RAG et PostgreSQL avec pgvector.\n\nProfil : Bac +5 en informatique. Une première expérience avec un modèle de langage, même personnelle, est appréciée.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-013",
+  "title": "Alternance Développeur IA générative (H/F)",
+  "company": "Hôtels Rivaudel",
+  "city": "Tours",
+  "lat": 47.3941,
+  "lon": 0.6848,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Hôtels Rivaudel exploite une quinzaine d'hôtels indépendants.\n\nMissions : Tu réalises un assistant interne qui répond à partir de nos documents : découpage, recherche sémantique, génération avec citations et mesure de la qualité.\n\nOutils et compétences : Python, LangChain et FastAPI.\n\nProfil : Bac +5 en informatique. Une première expérience avec un modèle de langage, même personnelle, est appréciée.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-014",
+  "title": "Alternance Développeur IA générative (H/F)",
+  "company": "Duvernelle Bâtiment",
+  "city": "Nantes",
+  "lat": 47.2184,
+  "lon": -1.5536,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Duvernelle Bâtiment rénove des logements et des écoles.\n\nMissions : Tu réalises un assistant interne qui répond à partir de nos documents : découpage, recherche sémantique, génération avec citations et mesure de la qualité.\n\nOutils et compétences : Python, agents et appels d'outils (MCP).\n\nProfil : Bac +5 en informatique. Une première expérience avec un modèle de langage, même personnelle, est appréciée.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-015",
+  "title": "Alternance Développeur IA générative (H/F)",
+  "company": "Nacrelune Cosmétiques",
+  "city": "Grenoble",
+  "lat": 45.1885,
+  "lon": 5.7245,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Nacrelune Cosmétiques crée des soins vendus en pharmacie.\n\nMissions : Tu réalises un assistant interne qui répond à partir de nos documents : découpage, recherche sémantique, génération avec citations et mesure de la qualité.\n\nOutils et compétences : Python, évaluation de LLM et Docker.\n\nProfil : Bac +5 en informatique. Une première expérience avec un modèle de langage, même personnelle, est appréciée.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-016",
+  "title": "Alternance Machine learning engineer (H/F)",
+  "company": "Télécom Ostrevant",
+  "city": "Lyon",
+  "lat": 45.764,
+  "lon": 4.8357,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Télécom Ostrevant installe la fibre dans les zones rurales.\n\nMissions : Tu mets en production les modèles de l'équipe : conteneurs, tests, suivi des performances et réentraînement.\n\nOutils et compétences : Python, Docker et Kubernetes.\n\nProfil : Bac +5 en informatique ou en IA, goût pour le code propre.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-017",
+  "title": "Alternance Machine learning engineer (H/F)",
+  "company": "Clairoux Jeux",
+  "city": "Rennes",
+  "lat": 48.1173,
+  "lon": -1.6778,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Clairoux Jeux développe des jeux éducatifs.\n\nMissions : Tu mets en production les modèles de l'équipe : conteneurs, tests, suivi des performances et réentraînement.\n\nOutils et compétences : Python, MLflow et AWS.\n\nProfil : Bac +5 en informatique ou en IA, goût pour le code propre.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-018",
+  "title": "Alternance Machine learning engineer (H/F)",
+  "company": "Agence Pélissane",
+  "city": "Tours",
+  "lat": 47.3941,
+  "lon": 0.6848,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Agence Pélissane conseille des collectivités sur leurs services numériques.\n\nMissions : Tu mets en production les modèles de l'équipe : conteneurs, tests, suivi des performances et réentraînement.\n\nOutils et compétences : Python, FastAPI et GitHub Actions.\n\nProfil : Bac +5 en informatique ou en IA, goût pour le code propre.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-019",
+  "title": "Alternance Développeur Python back-end (H/F)",
+  "company": "Brumelin Logistique",
+  "city": "Lille",
+  "lat": 50.6292,
+  "lon": 3.0573,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Brumelin Logistique transporte des colis pour des commerçants de toute la région.\n\nMissions : Tu développes des API REST, tu écris leurs tests et tu participes aux revues de code.\n\nOutils et compétences : FastAPI et PostgreSQL.\n\nProfil : Bac +3 à +5 en développement logiciel.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-020",
+  "title": "Alternance Développeur Python back-end (H/F)",
+  "company": "Orvane Énergie",
+  "city": "Dijon",
+  "lat": 47.322,
+  "lon": 5.0415,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Orvane Énergie exploite des parcs solaires et suit leur production heure par heure.\n\nMissions : Tu développes des API REST, tu écris leurs tests et tu participes aux revues de code.\n\nOutils et compétences : Django et Docker.\n\nProfil : Bac +3 à +5 en développement logiciel.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-021",
+  "title": "Alternance Développeur Python back-end (H/F)",
+  "company": "Tilloy Santé",
+  "city": "Lyon",
+  "lat": 45.764,
+  "lon": 4.8357,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Tilloy Santé édite un logiciel de rendez-vous pour les cabinets médicaux.\n\nMissions : Tu développes des API REST, tu écris leurs tests et tu participes aux revues de code.\n\nOutils et compétences : Flask, Redis et Linux.\n\nProfil : Bac +3 à +5 en développement logiciel.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-022",
+  "title": "Alternance Développeur full stack JavaScript (H/F)",
+  "company": "Mercadelle",
+  "city": "Marseille",
+  "lat": 43.2965,
+  "lon": 5.3698,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Mercadelle vend des fournitures de bureau en ligne.\n\nMissions : Tu ajoutes des écrans à notre application web et les services qui les alimentent, de la maquette à la mise en ligne.\n\nOutils et compétences : React, Node.js et TypeScript.\n\nProfil : Bac +3 à +5 en développement web.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-023",
+  "title": "Alternance Développeur full stack JavaScript (H/F)",
+  "company": "Kerluno Assurances",
+  "city": "Rouen",
+  "lat": 49.4432,
+  "lon": 1.0993,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Kerluno Assurances assure des particuliers et des petites entreprises.\n\nMissions : Tu ajoutes des écrans à notre application web et les services qui les alimentent, de la maquette à la mise en ligne.\n\nOutils et compétences : Vue.js et Node.js.\n\nProfil : Bac +3 à +5 en développement web.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-024",
+  "title": "Alternance Développeur full stack JavaScript (H/F)",
+  "company": "Ferrigan Rail",
+  "city": "Lille",
+  "lat": 50.6292,
+  "lon": 3.0573,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Ferrigan Rail entretient du matériel ferroviaire.\n\nMissions : Tu ajoutes des écrans à notre application web et les services qui les alimentent, de la maquette à la mise en ligne.\n\nOutils et compétences : Next.js et PostgreSQL.\n\nProfil : Bac +3 à +5 en développement web.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-025",
+  "title": "Alternance Développeur Java (H/F)",
+  "company": "Pavoline",
+  "city": "Colmar",
+  "lat": 48.0794,
+  "lon": 7.3585,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Pavoline fabrique des emballages en carton recyclé.\n\nMissions : Tu fais évoluer une application de gestion utilisée tous les jours et tu corriges les anomalies remontées.\n\nOutils et compétences : Java, Spring Boot et Oracle.\n\nProfil : Bac +4 ou +5 en informatique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-026",
+  "title": "Alternance Développeur Java (H/F)",
+  "company": "Solvange Mobilité",
+  "city": "Mulhouse",
+  "lat": 47.7508,
+  "lon": 7.3359,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Solvange Mobilité gère des vélos et des trottinettes en libre-service.\n\nMissions : Tu fais évoluer une application de gestion utilisée tous les jours et tu corriges les anomalies remontées.\n\nOutils et compétences : Java, Angular et GitLab CI.\n\nProfil : Bac +4 ou +5 en informatique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-027",
+  "title": "Alternance Développeur C++ embarqué (H/F)",
+  "company": "Ferrigan Rail",
+  "city": "Montpellier",
+  "lat": 43.6108,
+  "lon": 3.8767,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Ferrigan Rail entretient du matériel ferroviaire.\n\nMissions : Tu programmes les cartes qui pilotent nos équipements et tu valides leur comportement sur banc de test.\n\nOutils et compétences : C++, Qt et Linux embarqué.\n\nProfil : Bac +5 en systèmes embarqués ou électronique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-028",
+  "title": "Alternance Développeur C++ embarqué (H/F)",
+  "company": "Ateliers Quintrel",
+  "city": "Clermont-Ferrand",
+  "lat": 45.7772,
+  "lon": 3.087,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Ateliers Quintrel usine des pièces de précision pour l'aéronautique.\n\nMissions : Tu programmes les cartes qui pilotent nos équipements et tu valides leur comportement sur banc de test.\n\nOutils et compétences : C, STM32 et bus CAN.\n\nProfil : Bac +5 en systèmes embarqués ou électronique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-029",
+  "title": "Alternance Administrateur systèmes et réseaux (H/F)",
+  "company": "Lumirec Studio",
+  "city": "Bordeaux",
+  "lat": 44.8378,
+  "lon": -0.5792,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Lumirec Studio conçoit des sites et des applications pour des associations.\n\nMissions : Tu maintiens les serveurs, les sauvegardes et le réseau, et tu documentes chaque intervention.\n\nOutils et compétences : Linux, VMware et Cisco.\n\nProfil : Bac +2 à +4 en réseaux et systèmes.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-030",
+  "title": "Alternance Administrateur systèmes et réseaux (H/F)",
+  "company": "Coopérative Halvetin",
+  "city": "Nice",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Coopérative Halvetin collecte et transforme les céréales de ses adhérents.\n\nMissions : Tu maintiens les serveurs, les sauvegardes et le réseau, et tu documentes chaque intervention.\n\nOutils et compétences : Windows Server, Active Directory et PowerShell.\n\nProfil : Bac +2 à +4 en réseaux et systèmes.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-031",
+  "title": "Alternance Ingénieur DevOps (H/F)",
+  "company": "Hôtels Rivaudel",
+  "city": "Nantes",
+  "lat": 47.2184,
+  "lon": -1.5536,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Hôtels Rivaudel exploite une quinzaine d'hôtels indépendants.\n\nMissions : Tu automatises les déploiements, tu surveilles les services et tu aides les développeurs à livrer plus souvent.\n\nOutils et compétences : Docker, Kubernetes et Terraform.\n\nProfil : Bac +5 en informatique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-032",
+  "title": "Alternance Ingénieur DevOps (H/F)",
+  "company": "Duvernelle Bâtiment",
+  "city": "Grenoble",
+  "lat": 45.1885,
+  "lon": 5.7245,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Duvernelle Bâtiment rénove des logements et des écoles.\n\nMissions : Tu automatises les déploiements, tu surveilles les services et tu aides les développeurs à livrer plus souvent.\n\nOutils et compétences : GitLab CI, Ansible et AWS.\n\nProfil : Bac +5 en informatique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-033",
+  "title": "Alternance Ingénieur DevOps (H/F)",
+  "company": "Nacrelune Cosmétiques",
+  "city": "Paris",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Nacrelune Cosmétiques crée des soins vendus en pharmacie.\n\nMissions : Tu automatises les déploiements, tu surveilles les services et tu aides les développeurs à livrer plus souvent.\n\nOutils et compétences : Azure DevOps, Docker et Grafana.\n\nProfil : Bac +5 en informatique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-034",
+  "title": "Alternance Analyste cybersécurité (H/F)",
+  "company": "Télécom Ostrevant",
+  "city": "Rennes",
+  "lat": 48.1173,
+  "lon": -1.6778,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Télécom Ostrevant installe la fibre dans les zones rurales.\n\nMissions : Tu suis les alertes, tu analyses les vulnérabilités et tu prépares les campagnes de sensibilisation.\n\nOutils et compétences : SIEM, Linux et Python.\n\nProfil : Bac +4 ou +5 en sécurité informatique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-035",
+  "title": "Alternance Analyste cybersécurité (H/F)",
+  "company": "Clairoux Jeux",
+  "city": "Tours",
+  "lat": 47.3941,
+  "lon": 0.6848,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Clairoux Jeux développe des jeux éducatifs.\n\nMissions : Tu suis les alertes, tu analyses les vulnérabilités et tu prépares les campagnes de sensibilisation.\n\nOutils et compétences : ISO 27001 et analyse de risques.\n\nProfil : Bac +4 ou +5 en sécurité informatique.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-036",
+  "title": "Alternance Technicien support informatique (H/F)",
+  "company": "Agence Pélissane",
+  "city": "Lille",
+  "lat": 50.6292,
+  "lon": 3.0573,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Agence Pélissane conseille des collectivités sur leurs services numériques.\n\nMissions : Tu réponds aux demandes des collègues, tu prépares les postes de travail et tu suis les tickets jusqu'à leur résolution.\n\nOutils et compétences : GLPI et Windows.\n\nProfil : Bac +2 en informatique, bon contact.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-037",
+  "title": "Alternance Technicien support informatique (H/F)",
+  "company": "Brumelin Logistique",
+  "city": "Dijon",
+  "lat": 47.322,
+  "lon": 5.0415,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Brumelin Logistique transporte des colis pour des commerçants de toute la région.\n\nMissions : Tu réponds aux demandes des collègues, tu prépares les postes de travail et tu suis les tickets jusqu'à leur résolution.\n\nOutils et compétences : Microsoft 365 et Active Directory.\n\nProfil : Bac +2 en informatique, bon contact.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-038",
+  "title": "Alternance Chef de projet digital (H/F)",
+  "company": "Orvane Énergie",
+  "city": "Mulhouse",
+  "lat": 47.7508,
+  "lon": 7.3359,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Orvane Énergie exploite des parcs solaires et suit leur production heure par heure.\n\nMissions : Tu coordonnes les prestataires, tu tiens le planning et tu prépares les recettes avant chaque mise en ligne.\n\nOutils et compétences : Jira et Figma.\n\nProfil : Bac +4 ou +5 en gestion de projet ou communication.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-039",
+  "title": "Alternance Chef de projet digital (H/F)",
+  "company": "Tilloy Santé",
+  "city": "Marseille",
+  "lat": 43.2965,
+  "lon": 5.3698,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Tilloy Santé édite un logiciel de rendez-vous pour les cabinets médicaux.\n\nMissions : Tu coordonnes les prestataires, tu tiens le planning et tu prépares les recettes avant chaque mise en ligne.\n\nOutils et compétences : Notion et Google Analytics.\n\nProfil : Bac +4 ou +5 en gestion de projet ou communication.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-040",
+  "title": "Alternance Contrôleur de gestion (H/F)",
+  "company": "Mercadelle",
+  "city": "Clermont-Ferrand",
+  "lat": 45.7772,
+  "lon": 3.087,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Mercadelle vend des fournitures de bureau en ligne.\n\nMissions : Tu prépares le budget, tu suis les écarts chaque mois et tu fiabilises les données transmises à la direction.\n\nOutils et compétences : Excel avancé et SAP.\n\nProfil : Bac +4 ou +5 en contrôle de gestion.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-041",
+  "title": "Alternance Contrôleur de gestion (H/F)",
+  "company": "Kerluno Assurances",
+  "city": "Toulouse",
+  "lat": 43.6047,
+  "lon": 1.4442,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Kerluno Assurances assure des particuliers et des petites entreprises.\n\nMissions : Tu prépares le budget, tu suis les écarts chaque mois et tu fiabilises les données transmises à la direction.\n\nOutils et compétences : Excel, Power BI et Sage.\n\nProfil : Bac +4 ou +5 en contrôle de gestion.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-042",
+  "title": "Alternance Chargé de communication (H/F)",
+  "company": "Ferrigan Rail",
+  "city": "Nice",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Ferrigan Rail entretient du matériel ferroviaire.\n\nMissions : Tu animes les réseaux sociaux, tu rédiges la lettre d'information et tu organises deux événements par an.\n\nOutils et compétences : Canva et WordPress.\n\nProfil : Bac +3 à +5 en communication, excellente orthographe.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-043",
+  "title": "Alternance Chargé de communication (H/F)",
+  "company": "Pavoline",
+  "city": "Strasbourg",
+  "lat": 48.5734,
+  "lon": 7.7521,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Pavoline fabrique des emballages en carton recyclé.\n\nMissions : Tu animes les réseaux sociaux, tu rédiges la lettre d'information et tu organises deux événements par an.\n\nOutils et compétences : Suite Adobe et LinkedIn.\n\nProfil : Bac +3 à +5 en communication, excellente orthographe.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-044",
+  "title": "Alternance Assistant ressources humaines (H/F)",
+  "company": "Solvange Mobilité",
+  "city": "Grenoble",
+  "lat": 45.1885,
+  "lon": 5.7245,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Solvange Mobilité gère des vélos et des trottinettes en libre-service.\n\nMissions : Tu publies les offres, tu organises les entretiens et tu prépares les dossiers d'arrivée.\n\nOutils et compétences : Excel et logiciel de paie.\n\nProfil : Bac +3 à +5 en ressources humaines.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-045",
+  "title": "Alternance Assistant ressources humaines (H/F)",
+  "company": "Ateliers Quintrel",
+  "city": "Paris",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Ateliers Quintrel usine des pièces de précision pour l'aéronautique.\n\nMissions : Tu publies les offres, tu organises les entretiens et tu prépares les dossiers d'arrivée.\n\nOutils et compétences : outil de recrutement et Word.\n\nProfil : Bac +3 à +5 en ressources humaines.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-046",
+  "title": "Alternance Technicien de maintenance industrielle (H/F)",
+  "company": "Pavoline",
+  "city": "Rennes",
+  "lat": 48.1173,
+  "lon": -1.6778,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Pavoline fabrique des emballages en carton recyclé.\n\nMissions : Tu interviens sur les machines en panne et tu réalises l'entretien préventif avec ton tuteur.\n\nOutils et compétences : électrotechnique et automatismes Siemens.\n\nProfil : Bac pro ou BTS en maintenance.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-047",
+  "title": "Alternance Technicien de maintenance industrielle (H/F)",
+  "company": "Coopérative Halvetin",
+  "city": "Tours",
+  "lat": 47.3941,
+  "lon": 0.6848,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Coopérative Halvetin collecte et transforme les céréales de ses adhérents.\n\nMissions : Tu interviens sur les machines en panne et tu réalises l'entretien préventif avec ton tuteur.\n\nOutils et compétences : mécanique, pneumatique et GMAO.\n\nProfil : Bac pro ou BTS en maintenance.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-048",
+  "title": "Alternance Conducteur de travaux (H/F)",
+  "company": "Duvernelle Bâtiment",
+  "city": "Lille",
+  "lat": 50.6292,
+  "lon": 3.0573,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Duvernelle Bâtiment rénove des logements et des écoles.\n\nMissions : Tu suis l'avancement des chantiers, tu commandes le matériel et tu contrôles la sécurité.\n\nOutils et compétences : AutoCAD et MS Project.\n\nProfil : Bac +3 à +5 en génie civil.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-049",
+  "title": "Alternance Conducteur de travaux (H/F)",
+  "company": "Télécom Ostrevant",
+  "city": "Dijon",
+  "lat": 47.322,
+  "lon": 5.0415,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "Télécom Ostrevant installe la fibre dans les zones rurales.\n\nMissions : Tu suis l'avancement des chantiers, tu commandes le matériel et tu contrôles la sécurité.\n\nOutils et compétences : Revit et Excel.\n\nProfil : Bac +3 à +5 en génie civil.\n\nContrat d'apprentissage de 12 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-050",
+  "title": "Stage data analyst (H/F)",
+  "company": "Duvernelle Bâtiment",
+  "city": "Mulhouse",
+  "lat": 47.7508,
+  "lon": 7.3359,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Duvernelle Bâtiment rénove des logements et des écoles.\n\nMissions : Pendant six mois, tu analyses un sujet précis de bout en bout : collecte, nettoyage, visualisation et présentation des conclusions.\n\nOutils et compétences : Python (pandas) et SQL.\n\nProfil : Étudiant en master données ou statistiques, convention obligatoire.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-051",
+  "title": "Stage data analyst (H/F)",
+  "company": "Nacrelune Cosmétiques",
+  "city": "Marseille",
+  "lat": 43.2965,
+  "lon": 5.3698,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Nacrelune Cosmétiques crée des soins vendus en pharmacie.\n\nMissions : Pendant six mois, tu analyses un sujet précis de bout en bout : collecte, nettoyage, visualisation et présentation des conclusions.\n\nOutils et compétences : Power BI et SQL.\n\nProfil : Étudiant en master données ou statistiques, convention obligatoire.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-052",
+  "title": "Stage data analyst (H/F)",
+  "company": "Télécom Ostrevant",
+  "city": "Rouen",
+  "lat": 49.4432,
+  "lon": 1.0993,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Télécom Ostrevant installe la fibre dans les zones rurales.\n\nMissions : Pendant six mois, tu analyses un sujet précis de bout en bout : collecte, nettoyage, visualisation et présentation des conclusions.\n\nOutils et compétences : R et cartographie QGIS.\n\nProfil : Étudiant en master données ou statistiques, convention obligatoire.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-053",
+  "title": "Stage recherche en intelligence artificielle (H/F)",
+  "company": "Clairoux Jeux",
+  "city": "Toulouse",
+  "lat": 43.6047,
+  "lon": 1.4442,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Clairoux Jeux développe des jeux éducatifs.\n\nMissions : Tu compares plusieurs modèles sur un jeu de données interne et tu rédiges un rapport reproductible.\n\nOutils et compétences : Python, PyTorch et vision par ordinateur.\n\nProfil : Master 2 ou dernière année d'école d'ingénieurs.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-054",
+  "title": "Stage recherche en intelligence artificielle (H/F)",
+  "company": "Agence Pélissane",
+  "city": "Colmar",
+  "lat": 48.0794,
+  "lon": 7.3585,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Agence Pélissane conseille des collectivités sur leurs services numériques.\n\nMissions : Tu compares plusieurs modèles sur un jeu de données interne et tu rédiges un rapport reproductible.\n\nOutils et compétences : Python, Transformers et traitement du langage.\n\nProfil : Master 2 ou dernière année d'école d'ingénieurs.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-055",
+  "title": "Stage développeur web (H/F)",
+  "company": "Brumelin Logistique",
+  "city": "Strasbourg",
+  "lat": 48.5734,
+  "lon": 7.7521,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Brumelin Logistique transporte des colis pour des commerçants de toute la région.\n\nMissions : Tu participes au développement d'un nouveau site, de l'intégration des maquettes aux tests.\n\nOutils et compétences : HTML, CSS et React.\n\nProfil : Étudiant à partir de bac +2 en informatique.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-056",
+  "title": "Stage développeur web (H/F)",
+  "company": "Orvane Énergie",
+  "city": "Montpellier",
+  "lat": 43.6108,
+  "lon": 3.8767,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Orvane Énergie exploite des parcs solaires et suit leur production heure par heure.\n\nMissions : Tu participes au développement d'un nouveau site, de l'intégration des maquettes aux tests.\n\nOutils et compétences : PHP, Symfony et MySQL.\n\nProfil : Étudiant à partir de bac +2 en informatique.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-057",
+  "title": "Stage marketing digital (H/F)",
+  "company": "Tilloy Santé",
+  "city": "Paris",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Tilloy Santé édite un logiciel de rendez-vous pour les cabinets médicaux.\n\nMissions : Tu prépares les campagnes d'e-mails, tu suis leurs résultats et tu proposes des améliorations.\n\nOutils et compétences : Brevo et Google Analytics.\n\nProfil : Étudiant à partir de bac +3 en marketing.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-058",
+  "title": "Stage marketing digital (H/F)",
+  "company": "Mercadelle",
+  "city": "Bordeaux",
+  "lat": 44.8378,
+  "lon": -0.5792,
+  "kinds": [
+   "internship"
+  ],
+  "weekly_hours": null,
+  "description": "Mercadelle vend des fournitures de bureau en ligne.\n\nMissions : Tu prépares les campagnes d'e-mails, tu suis leurs résultats et tu proposes des améliorations.\n\nOutils et compétences : Meta Ads et Excel.\n\nProfil : Étudiant à partir de bac +3 en marketing.\n\nStage de 6 mois.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-059",
+  "title": "Employé de rayon le week-end (H/F)",
+  "company": "Épicerie Tournevire",
+  "city": "Tours",
+  "lat": 47.3941,
+  "lon": 0.6848,
+  "kinds": [
+   "job",
+   "student_job"
+  ],
+  "weekly_hours": 12,
+  "description": "Épicerie Tournevire tient trois magasins de quartier.\n\nMissions : Tu mets les produits en rayon, tu vérifies les dates et tu renseignes les clients. Contrat de 12 heures par semaine, le samedi et le dimanche.\n\nOutils et compétences : mise en rayon et caisse.\n\nProfil : Aucune expérience demandée, ponctualité indispensable.\n\nCDD renouvelable.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-060",
+  "title": "Employé de rayon le week-end (H/F)",
+  "company": "Épicerie Tournevire",
+  "city": "Nantes",
+  "lat": 47.2184,
+  "lon": -1.5536,
+  "kinds": [
+   "job",
+   "student_job"
+  ],
+  "weekly_hours": 12,
+  "description": "Épicerie Tournevire tient trois magasins de quartier.\n\nMissions : Tu mets les produits en rayon, tu vérifies les dates et tu renseignes les clients. Contrat de 12 heures par semaine, le samedi et le dimanche.\n\nOutils et compétences : préparation de commandes.\n\nProfil : Aucune expérience demandée, ponctualité indispensable.\n\nCDD renouvelable.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-061",
+  "title": "Réceptionniste de nuit (H/F)",
+  "company": "Hôtels Rivaudel",
+  "city": "Dijon",
+  "lat": 47.322,
+  "lon": 5.0415,
+  "kinds": [
+   "job",
+   "student_job"
+  ],
+  "weekly_hours": 16,
+  "description": "Hôtels Rivaudel exploite une quinzaine d'hôtels indépendants.\n\nMissions : Tu accueilles les clients tardifs et tu veilles au calme de l'établissement. Contrat de 16 heures par semaine, deux nuits.\n\nOutils et compétences : logiciel de réservation et anglais.\n\nProfil : Anglais courant, poste adapté à un étudiant.\n\nCDD renouvelable.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-062",
+  "title": "Réceptionniste de nuit (H/F)",
+  "company": "Hôtels Rivaudel",
+  "city": "Lyon",
+  "lat": 45.764,
+  "lon": 4.8357,
+  "kinds": [
+   "job",
+   "student_job"
+  ],
+  "weekly_hours": 16,
+  "description": "Hôtels Rivaudel exploite une quinzaine d'hôtels indépendants.\n\nMissions : Tu accueilles les clients tardifs et tu veilles au calme de l'établissement. Contrat de 16 heures par semaine, deux nuits.\n\nOutils et compétences : accueil et anglais.\n\nProfil : Anglais courant, poste adapté à un étudiant.\n\nCDD renouvelable.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-063",
+  "title": "Livreur à vélo (H/F)",
+  "company": "Brumelin Logistique",
+  "city": "Marseille",
+  "lat": 43.2965,
+  "lon": 5.3698,
+  "kinds": [
+   "job",
+   "student_job"
+  ],
+  "weekly_hours": 20,
+  "description": "Brumelin Logistique transporte des colis pour des commerçants de toute la région.\n\nMissions : Tu livres des repas et des petits colis en centre-ville. Contrat de 20 heures par semaine, le soir.\n\nOutils et compétences : vélo électrique fourni.\n\nProfil : Bonne condition physique.\n\nCDD renouvelable.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-064",
+  "title": "Livreur à vélo (H/F)",
+  "company": "Solvange Mobilité",
+  "city": "Rouen",
+  "lat": 49.4432,
+  "lon": 1.0993,
+  "kinds": [
+   "job",
+   "student_job"
+  ],
+  "weekly_hours": 20,
+  "description": "Solvange Mobilité gère des vélos et des trottinettes en libre-service.\n\nMissions : Tu livres des repas et des petits colis en centre-ville. Contrat de 20 heures par semaine, le soir.\n\nOutils et compétences : application de tournée.\n\nProfil : Bonne condition physique.\n\nCDD renouvelable.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-065",
+  "title": "Soutien scolaire en mathématiques (H/F)",
+  "company": "Cours Amarante",
+  "city": "Toulouse",
+  "lat": 43.6047,
+  "lon": 1.4442,
+  "kinds": [
+   "job",
+   "student_job"
+  ],
+  "weekly_hours": 4,
+  "description": "Cours Amarante propose de l'aide aux devoirs.\n\nMissions : Tu accompagnes des collégiens et des lycéens après les cours. Entre 4 et 8 heures par semaine.\n\nOutils et compétences : programme de collège.\n\nProfil : Bac +2 scientifique, patience et pédagogie.\n\nCDD renouvelable.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-066",
+  "title": "Soutien scolaire en mathématiques (H/F)",
+  "company": "Cours Amarante",
+  "city": "Colmar",
+  "lat": 48.0794,
+  "lon": 7.3585,
+  "kinds": [
+   "job",
+   "student_job"
+  ],
+  "weekly_hours": 4,
+  "description": "Cours Amarante propose de l'aide aux devoirs.\n\nMissions : Tu accompagnes des collégiens et des lycéens après les cours. Entre 4 et 8 heures par semaine.\n\nOutils et compétences : programme de lycée.\n\nProfil : Bac +2 scientifique, patience et pédagogie.\n\nCDD renouvelable.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-067",
+  "title": "Data analyst confirmé (H/F)",
+  "company": "Hôtels Rivaudel",
+  "city": "Strasbourg",
+  "lat": 48.5734,
+  "lon": 7.7521,
+  "kinds": [
+   "job"
+  ],
+  "weekly_hours": null,
+  "description": "Hôtels Rivaudel exploite une quinzaine d'hôtels indépendants.\n\nMissions : Tu prends en charge les indicateurs d'un service entier et tu encadres un alternant.\n\nOutils et compétences : SQL, Python et Power BI.\n\nProfil : Trois ans d'expérience demandés.\n\nCDI à temps plein.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-068",
+  "title": "Data analyst confirmé (H/F)",
+  "company": "Duvernelle Bâtiment",
+  "city": "Montpellier",
+  "lat": 43.6108,
+  "lon": 3.8767,
+  "kinds": [
+   "job"
+  ],
+  "weekly_hours": null,
+  "description": "Duvernelle Bâtiment rénove des logements et des écoles.\n\nMissions : Tu prends en charge les indicateurs d'un service entier et tu encadres un alternant.\n\nOutils et compétences : SQL, dbt et Tableau.\n\nProfil : Trois ans d'expérience demandés.\n\nCDI à temps plein.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-069",
+  "title": "Développeur logiciel (H/F)",
+  "company": "Nacrelune Cosmétiques",
+  "city": "Paris",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "kinds": [
+   "job"
+  ],
+  "weekly_hours": null,
+  "description": "Nacrelune Cosmétiques crée des soins vendus en pharmacie.\n\nMissions : Tu conçois de nouvelles fonctions avec l'équipe produit et tu améliores les tests existants.\n\nOutils et compétences : Python et Vue.js.\n\nProfil : Deux ans d'expérience demandés.\n\nCDI à temps plein.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-070",
+  "title": "Développeur logiciel (H/F)",
+  "company": "Télécom Ostrevant",
+  "city": "Bordeaux",
+  "lat": 44.8378,
+  "lon": -0.5792,
+  "kinds": [
+   "job"
+  ],
+  "weekly_hours": null,
+  "description": "Télécom Ostrevant installe la fibre dans les zones rurales.\n\nMissions : Tu conçois de nouvelles fonctions avec l'équipe produit et tu améliores les tests existants.\n\nOutils et compétences : C# et .NET.\n\nProfil : Deux ans d'expérience demandés.\n\nCDI à temps plein.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-071",
+  "title": "Développeur logiciel (H/F)",
+  "company": "Clairoux Jeux",
+  "city": "Nice",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "kinds": [
+   "job"
+  ],
+  "weekly_hours": null,
+  "description": "Clairoux Jeux développe des jeux éducatifs.\n\nMissions : Tu conçois de nouvelles fonctions avec l'équipe produit et tu améliores les tests existants.\n\nOutils et compétences : Go et Kubernetes.\n\nProfil : Deux ans d'expérience demandés.\n\nCDI à temps plein.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-072",
+  "title": "Comptable (H/F)",
+  "company": "Agence Pélissane",
+  "city": "Nantes",
+  "lat": 47.2184,
+  "lon": -1.5536,
+  "kinds": [
+   "job"
+  ],
+  "weekly_hours": null,
+  "description": "Agence Pélissane conseille des collectivités sur leurs services numériques.\n\nMissions : Tu tiens la comptabilité générale, tu prépares les déclarations et tu participes aux clôtures.\n\nOutils et compétences : Sage et Excel.\n\nProfil : BTS ou DCG et deux ans d'expérience.\n\nCDI à temps plein.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-073",
+  "title": "Comptable (H/F)",
+  "company": "Brumelin Logistique",
+  "city": "Grenoble",
+  "lat": 45.1885,
+  "lon": 5.7245,
+  "kinds": [
+   "job"
+  ],
+  "weekly_hours": null,
+  "description": "Brumelin Logistique transporte des colis pour des commerçants de toute la région.\n\nMissions : Tu tiens la comptabilité générale, tu prépares les déclarations et tu participes aux clôtures.\n\nOutils et compétences : Cegid et Excel.\n\nProfil : BTS ou DCG et deux ans d'expérience.\n\nCDI à temps plein.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-074",
+  "title": "Alternance Data analyst (H/F)",
+  "company": "École Valmirande",
+  "city": "Paris",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "L'École Valmirande recherche pour son entreprise partenaire un profil data analyst en alternance. Intégrez notre école pour préparer votre diplôme et signer votre contrat. Inscription obligatoire dans notre formation.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-075",
+  "title": "Alternance Développeur web (H/F)",
+  "company": "École Valmirande",
+  "city": "Lyon",
+  "lat": 45.764,
+  "lon": 4.8357,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "L'École Valmirande recherche pour son entreprise partenaire un profil développeur web en alternance. Intégrez notre école pour préparer votre diplôme et signer votre contrat. Inscription obligatoire dans notre formation.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-076",
+  "title": "Alternance Data scientist (H/F)",
+  "company": "École Valmirande",
+  "city": "Strasbourg",
+  "lat": 48.5734,
+  "lon": 7.7521,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "L'École Valmirande recherche pour son entreprise partenaire un profil data scientist en alternance. Intégrez notre école pour préparer votre diplôme et signer votre contrat. Inscription obligatoire dans notre formation.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ },
+ {
+  "id": "demo-077",
+  "title": "Alternance Assistant ressources humaines (H/F)",
+  "company": "École Valmirande",
+  "city": "Lille",
+  "lat": 50.6292,
+  "lon": 3.0573,
+  "kinds": [
+   "apprenticeship"
+  ],
+  "weekly_hours": null,
+  "description": "L'École Valmirande recherche pour son entreprise partenaire un profil assistant ressources humaines en alternance. Intégrez notre école pour préparer votre diplôme et signer votre contrat. Inscription obligatoire dans notre formation.\n\nOffre fictive, écrite pour la démonstration de Job Radar."
+ }
+]

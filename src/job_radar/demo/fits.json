@@ -1,0 +1,2129 @@
+{
+ "demo-001|en": {
+  "summary": "Your CV names 3 of the 3 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Power BI",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +4 ou +5 en données, statistiques ou informatique",
+    "level": "required",
+    "evidence": "Profil : Bac +4 ou +5 en données, statistiques ou informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-001|fr": {
+  "summary": "Ton CV nomme 3 des 3 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Power BI",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +4 ou +5 en données, statistiques ou informatique",
+    "level": "required",
+    "evidence": "Profil : Bac +4 ou +5 en données, statistiques ou informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-002|en": {
+  "summary": "Your CV names 4 of the 5 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python (pandas) et Tableau.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python (pandas) et Tableau.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "pandas",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python (pandas) et Tableau.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "Tableau",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python (pandas) et Tableau.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +4 ou +5 en données, statistiques ou informatique",
+    "level": "required",
+    "evidence": "Profil : Bac +4 ou +5 en données, statistiques ou informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-002|fr": {
+  "summary": "Ton CV nomme 4 des 5 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python (pandas) et Tableau.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python (pandas) et Tableau.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "pandas",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python (pandas) et Tableau.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "Tableau",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python (pandas) et Tableau.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +4 ou +5 en données, statistiques ou informatique",
+    "level": "required",
+    "evidence": "Profil : Bac +4 ou +5 en données, statistiques ou informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-003|en": {
+  "summary": "Your CV names 2 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Excel avancé",
+    "level": "required",
+    "evidence": "Outils et compétences : Excel avancé, SQL et Looker Studio.",
+    "status": "to_confirm",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Excel avancé, SQL et Looker Studio.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Looker Studio",
+    "level": "required",
+    "evidence": "Outils et compétences : Excel avancé, SQL et Looker Studio.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +4 ou +5",
+    "level": "required",
+    "evidence": "Profil : Bac +4 ou +5 en données, statistiques ou informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-003|fr": {
+  "summary": "Ton CV nomme 2 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Excel avancé",
+    "level": "required",
+    "evidence": "Outils et compétences : Excel avancé, SQL et Looker Studio.",
+    "status": "to_confirm",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Excel avancé, SQL et Looker Studio.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Looker Studio",
+    "level": "required",
+    "evidence": "Outils et compétences : Excel avancé, SQL et Looker Studio.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +4 ou +5",
+    "level": "required",
+    "evidence": "Profil : Bac +4 ou +5 en données, statistiques ou informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-004|en": {
+  "summary": "Your CV names 3 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Power BI et DAX.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Power BI",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Power BI et DAX.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "DAX",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Power BI et DAX.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +4 ou +5 en données, statistiques ou informatique",
+    "level": "required",
+    "evidence": "Profil : Bac +4 ou +5 en données, statistiques ou informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-004|fr": {
+  "summary": "Ton CV nomme 3 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Power BI et DAX.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Power BI",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Power BI et DAX.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "DAX",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Power BI et DAX.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +4 ou +5 en données, statistiques ou informatique",
+    "level": "required",
+    "evidence": "Profil : Bac +4 ou +5 en données, statistiques ou informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-005|en": {
+  "summary": "Your CV names 3 of the 4 skills this offer asks for. Work on this first: Airflow.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Airflow et PostgreSQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Airflow",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Airflow et PostgreSQL.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "PostgreSQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Airflow et PostgreSQL.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "Master en informatique",
+    "level": "required",
+    "evidence": "Profil : Master en informatique ou école d'ingénieurs.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "Airflow",
+    "title": "Build a simple Airflow DAG to run daily data tasks.",
+    "goal": "Create a workflow that fetches data and saves it to PostgreSQL.",
+    "steps": [
+     "Install Apache Airflow locally using Docker Compose.",
+     "Write a Python script to read CSV files and insert rows into your database.",
+     "Define a DAG file to schedule this script to run every day automatically."
+    ],
+    "duration": "Weekend",
+    "shows": "You can orchestrate data pipelines with industry-standard tools."
+   }
+  ]
+ },
+ "demo-005|fr": {
+  "summary": "Ton CV nomme 3 des 4 compétences demandées. À travailler en premier : Airflow.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Airflow et PostgreSQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Airflow",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Airflow et PostgreSQL.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "PostgreSQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Airflow et PostgreSQL.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "Master en informatique",
+    "level": "required",
+    "evidence": "Profil : Master en informatique ou école d'ingénieurs.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "Airflow",
+    "title": "Créer un workflow Airflow pour une tâche quotidienne.",
+    "goal": "Définir un DAG simple avec une exécution journalière.",
+    "steps": [
+     "Installer Airflow via Docker et lancer le serveur.",
+     "Écrire un script Python qui simule une donnée.",
+     "Ajouter ce script dans un DAG pour l'exécuter chaque jour."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository"
+   }
+  ]
+ },
+ "demo-006|en": {
+  "summary": "Your CV names 2 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Spark et Azure.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Spark",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Spark et Azure.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Azure",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Spark et Azure.",
+    "status": "to_confirm",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bases de données",
+    "level": "required",
+    "evidence": "Bases solides en programmation et en bases de données.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-006|fr": {
+  "summary": "Ton CV nomme 2 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Spark et Azure.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Spark",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Spark et Azure.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Azure",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Spark et Azure.",
+    "status": "to_confirm",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bases de données",
+    "level": "required",
+    "evidence": "Bases solides en programmation et en bases de données.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-007|en": {
+  "summary": "Your CV names 2 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "dbt",
+    "level": "required",
+    "evidence": "Outils et compétences : dbt, SQL et Snowflake.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : dbt, SQL et Snowflake.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Snowflake",
+    "level": "required",
+    "evidence": "Outils et compétences : dbt, SQL et Snowflake.",
+    "status": "to_confirm",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "Master en informatique",
+    "level": "required",
+    "evidence": "Profil : Master en informatique ou école d'ingénieurs.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-007|fr": {
+  "summary": "Ton CV nomme 2 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "dbt",
+    "level": "required",
+    "evidence": "Outils et compétences : dbt, SQL et Snowflake.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : dbt, SQL et Snowflake.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Snowflake",
+    "level": "required",
+    "evidence": "Outils et compétences : dbt, SQL et Snowflake.",
+    "status": "to_confirm",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "Master en informatique",
+    "level": "required",
+    "evidence": "Profil : Master en informatique ou école d'ingénieurs.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-008|en": {
+  "summary": "Your CV names 3 of the 4 skills this offer asks for. Work on this first: Kafka.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Kafka et Docker.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Kafka",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Kafka et Docker.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Docker",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Kafka et Docker.",
+    "status": "covered",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Master en informatique",
+    "level": "required",
+    "evidence": "Profil : Master en informatique ou école d'ingénieurs.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "Kafka",
+    "title": "Build a simple message queue with Apache Kafka.",
+    "goal": "Create a basic producer and consumer application.",
+    "steps": [
+     "Install Apache Kafka using Docker Compose on your machine.",
+     "Write Python scripts to send and receive messages via the broker.",
+     "Push the code to a GitHub repository named kafka-demo."
+    ],
+    "duration": "Weekend",
+    "shows": "A runnable project with public data."
+   }
+  ]
+ },
+ "demo-008|fr": {
+  "summary": "Ton CV nomme 3 des 4 compétences demandées. À travailler en premier : Kafka.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Kafka et Docker.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Kafka",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Kafka et Docker.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Docker",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Kafka et Docker.",
+    "status": "covered",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Master en informatique",
+    "level": "required",
+    "evidence": "Profil : Master en informatique ou école d'ingénieurs.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "Kafka",
+    "title": "Créer un flux de données simulé avec Kafka et Python.",
+    "goal": "Générer des messages JSON envoyés par une source fictive.",
+    "steps": [
+     "Installer les outils Kafka sur votre machine locale gratuitement.",
+     "Écrire un script Python pour simuler l'envoi de données.",
+     "Lancer le script et vérifier que les messages arrivent dans le broker."
+    ],
+    "duration": "Weekend",
+    "shows": "Capacité à gérer des flux de données en temps réel."
+   }
+  ]
+ },
+ "demo-009|en": {
+  "summary": "Your CV names 4 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, scikit-learn et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "scikit-learn",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, scikit-learn et SQL.",
+    "status": "covered",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, scikit-learn et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en mathématiques appliquées, statistiques ou science des données.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-009|fr": {
+  "summary": "Ton CV nomme 4 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, scikit-learn et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "scikit-learn",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, scikit-learn et SQL.",
+    "status": "covered",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, scikit-learn et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en mathématiques appliquées, statistiques ou science des données.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-010|en": {
+  "summary": "Your CV names 3 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et MLflow.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "PyTorch",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et MLflow.",
+    "status": "covered",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "MLflow",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et MLflow.",
+    "status": "to_confirm",
+    "profile_evidence": "API de recettes développée avec FastAPI, testée avec pytest et livrée dans un conteneur Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en mathématiques appliquées, statistiques ou science des données.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-010|fr": {
+  "summary": "Ton CV nomme 3 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et MLflow.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "PyTorch",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et MLflow.",
+    "status": "covered",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "MLflow",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et MLflow.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en mathématiques appliquées, statistiques ou science des données.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-011|en": {
+  "summary": "Your CV names 2 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "R",
+    "level": "required",
+    "evidence": "Outils et compétences : R, Python et séries temporelles.",
+    "status": "to_confirm",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : R, Python et séries temporelles.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "séries temporelles",
+    "level": "required",
+    "evidence": "Outils et compétences : R, Python et séries temporelles.",
+    "status": "to_confirm",
+    "profile_evidence": "Prévision des emprunts d'une bibliothèque avec scikit-learn, erreur mesurée sur trois mois jamais vus par le modèle",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en mathématiques appliquées, statistiques ou science des données.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-011|fr": {
+  "summary": "Ton CV nomme 2 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "R",
+    "level": "required",
+    "evidence": "Outils et compétences : R, Python et séries temporelles.",
+    "status": "to_confirm",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : R, Python et séries temporelles.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "séries temporelles",
+    "level": "required",
+    "evidence": "Outils et compétences : R, Python et séries temporelles.",
+    "status": "to_confirm",
+    "profile_evidence": "Prévision des emprunts d'une bibliothèque avec scikit-learn, erreur mesurée sur trois mois jamais vus par le modèle",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en mathématiques appliquées, statistiques ou science des données.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-012|en": {
+  "summary": "Your CV names 3 of the 6 skills this offer asks for. Work on this first: RAG.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, RAG et PostgreSQL avec pgvector.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "RAG",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, RAG et PostgreSQL avec pgvector.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "PostgreSQL",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, RAG et PostgreSQL avec pgvector.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "pgvector",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, RAG et PostgreSQL avec pgvector.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique",
+    "level": "nice_to_have",
+    "evidence": "Profil : Bac +5 en informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   },
+   {
+    "skill": "expérience avec un modèle de langage",
+    "level": "nice_to_have",
+    "evidence": "Une première expérience avec un modèle de langage, même personnelle, est appréciée.",
+    "status": "to_confirm",
+    "profile_evidence": "Prévision des emprunts d'une bibliothèque avec scikit-learn, erreur mesurée sur trois mois jamais vus par le modèle",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "RAG",
+    "title": "Create a local RAG system using LangChain and pgvector.",
+    "goal": "Store PDF documents in PostgreSQL with vector embeddings.",
+    "steps": [
+     "Install langchain and pgvector via pip.",
+     "Load a text file into a vector store.",
+     "Query the store for relevant answers."
+    ],
+    "duration": "Weekend",
+    "shows": "A runnable Python script."
+   },
+   {
+    "skill": "pgvector",
+    "title": "Build a simple semantic search application with pgvector.",
+    "goal": "Index text data and retrieve similar items efficiently.",
+    "steps": [
+     "Create a PostgreSQL database with the vector extension.",
+     "Insert sample sentences into a vector table.",
+     "Run a query to find the most similar text."
+    ],
+    "duration": "Weekend",
+    "shows": "A working SQL script."
+   }
+  ]
+ },
+ "demo-012|fr": {
+  "summary": "Ton CV nomme 3 des 6 compétences demandées. À travailler en premier : RAG.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, RAG et PostgreSQL avec pgvector.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "RAG",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, RAG et PostgreSQL avec pgvector.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "PostgreSQL",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, RAG et PostgreSQL avec pgvector.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "pgvector",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, RAG et PostgreSQL avec pgvector.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique",
+    "level": "nice_to_have",
+    "evidence": "Profil : Bac +5 en informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   },
+   {
+    "skill": "expérience avec un modèle de langage",
+    "level": "nice_to_have",
+    "evidence": "Une première expérience avec un modèle de langage, même personnelle, est appréciée.",
+    "status": "to_confirm",
+    "profile_evidence": "Prévision des emprunts d'une bibliothèque avec scikit-learn, erreur mesurée sur trois mois jamais vus par le modèle",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "RAG",
+    "title": "Créer un index vectoriel sur PostgreSQL pour tes notes.",
+    "goal": "Utiliser pgvector pour stocker des textes de cours.",
+    "steps": [
+     "Installe pgvector dans ton serveur PostgreSQL local.",
+     "Charge tes notes universitaires en texte brut.",
+     "Indexe ces textes pour une recherche sémantique rapide."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repo ou notebook"
+   },
+   {
+    "skill": "pgvector",
+    "title": "Mettre un index vectoriel sur tes notes universitaires.",
+    "goal": "Utiliser pgvector pour stocker des textes de cours.",
+    "steps": [
+     "Installe l'extension pgvector dans ton serveur PostgreSQL local.",
+     "Charge tes notes universitaires en texte brut.",
+     "Indexe ces textes pour une recherche sémantique rapide."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repo ou notebook"
+   }
+  ]
+ },
+ "demo-013|en": {
+  "summary": "Your CV names 3 of the 5 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, LangChain et FastAPI.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "LangChain",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, LangChain et FastAPI.",
+    "status": "to_confirm",
+    "profile_evidence": "API de recettes développée avec FastAPI, testée avec pytest et livrée dans un conteneur Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "FastAPI",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, LangChain et FastAPI.",
+    "status": "covered",
+    "profile_evidence": "API de recettes développée avec FastAPI, testée avec pytest et livrée dans un conteneur Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "modèle de langage",
+    "level": "nice_to_have",
+    "evidence": "Une première expérience avec un modèle de langage, même personnelle, est appréciée.",
+    "status": "to_confirm",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique",
+    "level": "nice_to_have",
+    "evidence": "Profil : Bac +5 en informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-013|fr": {
+  "summary": "Ton CV nomme 3 des 5 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, LangChain et FastAPI.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "LangChain",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, LangChain et FastAPI.",
+    "status": "to_confirm",
+    "profile_evidence": "API de recettes développée avec FastAPI, testée avec pytest et livrée dans un conteneur Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "FastAPI",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, LangChain et FastAPI.",
+    "status": "covered",
+    "profile_evidence": "API de recettes développée avec FastAPI, testée avec pytest et livrée dans un conteneur Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "modèle de langage",
+    "level": "nice_to_have",
+    "evidence": "Une première expérience avec un modèle de langage, même personnelle, est appréciée.",
+    "status": "to_confirm",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique",
+    "level": "nice_to_have",
+    "evidence": "Profil : Bac +5 en informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-014|en": {
+  "summary": "Your CV names 2 of the 4 skills this offer asks for. Work on this first: agents.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, agents et appels d'outils (MCP).",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "agents",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, agents et appels d'outils (MCP).",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "MCP",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, agents et appels d'outils (MCP).",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique",
+    "level": "nice_to_have",
+    "evidence": "Profil : Bac +5 en informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "agents",
+    "title": "Build a Python agent that fetches weather data and sends an email.",
+    "goal": "Create a simple agent using LangChain with public APIs.",
+    "steps": [
+     "Install langchain and python-dotenv to manage your environment.",
+     "Write code to query the OpenWeatherMap API for current city temperatures.",
+     "Use smtplib to send an automated email report containing the data."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository or Jupyter notebook."
+   },
+   {
+    "skill": "MCP",
+    "title": "Create a local MCP server that exposes your file system.",
+    "goal": "Demonstrate understanding of Model Context Protocol standards.",
+    "steps": [
+     "Install the mcp-py library and create a basic server script.",
+     "Configure the server to list files in your home directory.",
+     "Test connectivity using the official MCP client tool."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository or Jupyter notebook."
+   }
+  ]
+ },
+ "demo-014|fr": {
+  "summary": "Ton CV nomme 2 des 4 compétences demandées. À travailler en premier : agents.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, agents et appels d'outils (MCP).",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "agents",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, agents et appels d'outils (MCP).",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "MCP",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, agents et appels d'outils (MCP).",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique",
+    "level": "nice_to_have",
+    "evidence": "Profil : Bac +5 en informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "agents",
+    "title": "Créer un agent Python qui lit une page web et répond à des questions.",
+    "goal": "Un script GitHub avec le code source de l'agent autonome.",
+    "steps": [
+     "Installer langchain et python en local.",
+     "Écrire un script qui extrait les données d'un site public.",
+     "Ajouter une fonction pour répondre aux requêtes utilisateur."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository"
+   }
+  ]
+ },
+ "demo-015|en": {
+  "summary": "Your CV names 3 of the 4 skills this offer asks for. Work on this first: LLM.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, évaluation de LLM et Docker.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "LLM",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, évaluation de LLM et Docker.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Docker",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, évaluation de LLM et Docker.",
+    "status": "covered",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique",
+    "level": "nice_to_have",
+    "evidence": "Profil : Bac +5 en informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "LLM",
+    "title": "Build a local chatbot using Hugging Face and FastAPI.",
+    "goal": "Run an open-source model on your own machine.",
+    "steps": [
+     "Clone the transformers library and load a small language model.",
+     "Wrap the inference code in a FastAPI endpoint for easy testing.",
+     "Package the application into a Docker container for deployment."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository or notebook"
+   }
+  ]
+ },
+ "demo-015|fr": {
+  "summary": "Ton CV nomme 3 des 4 compétences demandées. À travailler en premier : LLM.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, évaluation de LLM et Docker.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "LLM",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, évaluation de LLM et Docker.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Docker",
+    "level": "nice_to_have",
+    "evidence": "Outils et compétences : Python, évaluation de LLM et Docker.",
+    "status": "covered",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique",
+    "level": "nice_to_have",
+    "evidence": "Profil : Bac +5 en informatique.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "LLM",
+    "title": "Créer un chatbot simple avec Hugging Face et FastAPI.",
+    "goal": "Déployer le modèle sur Docker pour une interaction locale.",
+    "steps": [
+     "Installer les librairies transformers et datasets en Python.",
+     "Charger un modèle pré-entraîné comme BERT ou Llama via Hugging Face.",
+     "Créer une API REST avec FastAPI pour envoyer des prompts et recevoir des réponses."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository"
+   }
+  ]
+ },
+ "demo-016|en": {
+  "summary": "Your CV names 3 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Docker et Kubernetes.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Docker",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Docker et Kubernetes.",
+    "status": "covered",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Kubernetes",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Docker et Kubernetes.",
+    "status": "to_confirm",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique ou IA",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en informatique ou en IA, goût pour le code propre.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-016|fr": {
+  "summary": "Ton CV nomme 3 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Docker et Kubernetes.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Docker",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Docker et Kubernetes.",
+    "status": "covered",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Kubernetes",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Docker et Kubernetes.",
+    "status": "to_confirm",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique ou IA",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en informatique ou en IA, goût pour le code propre.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-017|en": {
+  "summary": "Your CV names 2 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, MLflow et AWS.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "MLflow",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, MLflow et AWS.",
+    "status": "to_confirm",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "AWS",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, MLflow et AWS.",
+    "status": "to_confirm",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en informatique ou en IA, goût pour le code propre.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-017|fr": {
+  "summary": "Ton CV nomme 2 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, MLflow et AWS.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "MLflow",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, MLflow et AWS.",
+    "status": "to_confirm",
+    "profile_evidence": "Prévision des emprunts d'une bibliothèque avec scikit-learn, erreur mesurée sur trois mois jamais vus par le modèle",
+    "suggestion": null
+   },
+   {
+    "skill": "AWS",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, MLflow et AWS.",
+    "status": "to_confirm",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en informatique ou en IA, goût pour le code propre.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-018|en": {
+  "summary": "Your CV names 3 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, FastAPI et GitHub Actions.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "FastAPI",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, FastAPI et GitHub Actions.",
+    "status": "covered",
+    "profile_evidence": "API de recettes développée avec FastAPI, testée avec pytest et livrée dans un conteneur Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "GitHub Actions",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, FastAPI et GitHub Actions.",
+    "status": "to_confirm",
+    "profile_evidence": "Outils : Git, Linux, Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique ou IA",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en informatique ou en IA, goût pour le code propre.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-018|fr": {
+  "summary": "Ton CV nomme 3 des 4 compétences demandées. À travailler en premier : GitHub Actions.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, FastAPI et GitHub Actions.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "FastAPI",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, FastAPI et GitHub Actions.",
+    "status": "covered",
+    "profile_evidence": "API de recettes développée avec FastAPI, testée avec pytest et livrée dans un conteneur Docker",
+    "suggestion": null
+   },
+   {
+    "skill": "GitHub Actions",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, FastAPI et GitHub Actions.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Bac +5 en informatique ou IA",
+    "level": "required",
+    "evidence": "Profil : Bac +5 en informatique ou en IA, goût pour le code propre.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "GitHub Actions",
+    "title": "Automate tes tests avec GitHub Actions",
+    "goal": "Créer un workflow qui lance pytest automatiquement.",
+    "steps": [
+     "Clone un dépôt public et ajoute un fichier .github/workflows/test.yml.",
+     "Configure le workflow pour exécuter les tests Python à chaque push.",
+     "Envoie une modification pour voir ton pipeline s'exécuter seul."
+    ],
+    "duration": "Weekend",
+    "shows": "Automatisation CI/CD"
+   }
+  ]
+ },
+ "demo-050|en": {
+  "summary": "Your CV names 4 of the 4 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python (pandas) et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "pandas",
+    "level": "required",
+    "evidence": "Outils et compétences : Python (pandas) et SQL.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Python (pandas) et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "master données ou statistiques",
+    "level": "required",
+    "evidence": "Profil : Étudiant en master données ou statistiques, convention obligatoire.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-050|fr": {
+  "summary": "Ton CV nomme 4 des 4 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python (pandas) et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "pandas",
+    "level": "required",
+    "evidence": "Outils et compétences : Python (pandas) et SQL.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Python (pandas) et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "master données ou statistiques",
+    "level": "required",
+    "evidence": "Profil : Étudiant en master données ou statistiques, convention obligatoire.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-051|en": {
+  "summary": "Your CV names 3 of the 3 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "Power BI",
+    "level": "required",
+    "evidence": "Outils et compétences : Power BI et SQL.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Power BI et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "master données ou statistiques",
+    "level": "required",
+    "evidence": "Profil : Étudiant en master données ou statistiques, convention obligatoire.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-051|fr": {
+  "summary": "Ton CV nomme 3 des 3 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "Power BI",
+    "level": "required",
+    "evidence": "Outils et compétences : Power BI et SQL.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   },
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : Power BI et SQL.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "master données ou statistiques",
+    "level": "required",
+    "evidence": "Profil : Étudiant en master données ou statistiques, convention obligatoire.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-052|en": {
+  "summary": "Your CV names 1 of the 3 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "R",
+    "level": "required",
+    "evidence": "Outils et compétences : R et cartographie QGIS.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "QGIS",
+    "level": "required",
+    "evidence": "Outils et compétences : R et cartographie QGIS.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "master données ou statistiques",
+    "level": "required",
+    "evidence": "Profil : Étudiant en master données ou statistiques, convention obligatoire.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-052|fr": {
+  "summary": "Ton CV nomme 1 des 3 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "R",
+    "level": "required",
+    "evidence": "Outils et compétences : R et cartographie QGIS.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "QGIS",
+    "level": "required",
+    "evidence": "Outils et compétences : R et cartographie QGIS.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "master données ou statistiques",
+    "level": "required",
+    "evidence": "Profil : Étudiant en master données ou statistiques, convention obligatoire.",
+    "status": "covered",
+    "profile_evidence": "Master 1 Informatique, en cours : bases de données, statistiques, apprentissage automatique",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-067|en": {
+  "summary": "Your CV names 3 of the 3 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Power BI",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-067|fr": {
+  "summary": "Ton CV nomme 3 des 3 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Power BI",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, Python et Power BI.",
+    "status": "covered",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-068|en": {
+  "summary": "Your CV names 1 of the 3 skills this offer asks for.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, dbt et Tableau.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "dbt",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, dbt et Tableau.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Tableau",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, dbt et Tableau.",
+    "status": "to_confirm",
+    "profile_evidence": "Données : pandas, PostgreSQL, Power BI, Excel",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-068|fr": {
+  "summary": "Ton CV nomme 1 des 3 compétences demandées.",
+  "requirements": [
+   {
+    "skill": "SQL",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, dbt et Tableau.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "dbt",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, dbt et Tableau.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   },
+   {
+    "skill": "Tableau",
+    "level": "required",
+    "evidence": "Outils et compétences : SQL, dbt et Tableau.",
+    "status": "to_confirm",
+    "profile_evidence": "Suivi de la qualité de l'air : collecte quotidienne en Python, stockage dans PostgreSQL et tableau de bord Power BI de cinq pages",
+    "suggestion": null
+   }
+  ],
+  "projects": []
+ },
+ "demo-053|fr": {
+  "summary": "Ton CV nomme 2 des 4 compétences demandées. À travailler en premier : vision par ordinateur.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et vision par ordinateur.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "PyTorch",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et vision par ordinateur.",
+    "status": "covered",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "vision par ordinateur",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et vision par ordinateur.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Master 2",
+    "level": "required",
+    "evidence": "Profil : Master 2 ou dernière année d'école d'ingénieurs.",
+    "status": "to_confirm",
+    "profile_evidence": null,
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "vision par ordinateur",
+    "title": "Détection d'objets sur images publiques",
+    "goal": "Créer un modèle scikit-learn sur ImageNet.",
+    "steps": [
+     "Télécharger des images gratuites sur Hugging Face.",
+     "Entraîner un classifieur simple avec pandas et Git.",
+     "Sauvegarder le code dans un dépôt GitHub public."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository"
+   }
+  ]
+ },
+ "demo-053|en": {
+  "summary": "Your CV names 2 of the 4 skills this offer asks for. Work on this first: vision par ordinateur.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et vision par ordinateur.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "PyTorch",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et vision par ordinateur.",
+    "status": "covered",
+    "profile_evidence": "Intelligence artificielle : scikit-learn, notions de PyTorch",
+    "suggestion": null
+   },
+   {
+    "skill": "vision par ordinateur",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, PyTorch et vision par ordinateur.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Master 2",
+    "level": "required",
+    "evidence": "Profil : Master 2 ou dernière année d'école d'ingénieurs.",
+    "status": "to_confirm",
+    "profile_evidence": null,
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "vision par ordinateur",
+    "title": "Détection d'objets sur images publiques",
+    "goal": "Créer un modèle scikit-learn entraîné sur Open Images Dataset.",
+    "steps": [
+     "Télécharger des images et les prétraiter avec OpenCV en Python.",
+     "Entraîner un classifieur de 10 classes sur les données publiques.",
+     "Évaluer la précision du modèle et exporter le code sur GitHub."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository"
+   }
+  ]
+ },
+ "demo-054|fr": {
+  "summary": "Ton CV nomme 1 des 4 compétences demandées. À travailler en premier : Transformers.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Transformers et traitement du langage.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Transformers",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Transformers et traitement du langage.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "traitement du langage",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Transformers et traitement du langage.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Master 2",
+    "level": "required",
+    "evidence": "Profil : Master 2 ou dernière année d'école d'ingénieurs.",
+    "status": "to_confirm",
+    "profile_evidence": null,
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "Transformers",
+    "title": "Création d'un modèle de traduction simple en Python.",
+    "goal": "Utiliser Hugging Face pour charger un modèle et traduire du texte.",
+    "steps": [
+     "Installer les bibliothèques transformers et datasets avec pip.",
+     "Charger un modèle pré-entraîné pour la traduction française-anglaise.",
+     "Tester le modèle sur une phrase courte et enregistrer le résultat dans un fichier texte."
+    ],
+    "duration": "Weekend",
+    "shows": "GitHub repository with code and results.txt"
+   }
+  ]
+ },
+ "demo-054|en": {
+  "summary": "Your CV names 1 of the 4 skills this offer asks for. Work on this first: Transformers.",
+  "requirements": [
+   {
+    "skill": "Python",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Transformers et traitement du langage.",
+    "status": "covered",
+    "profile_evidence": "Langages : Python, SQL, notions de Java",
+    "suggestion": null
+   },
+   {
+    "skill": "Transformers",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Transformers et traitement du langage.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "traitement du langage",
+    "level": "required",
+    "evidence": "Outils et compétences : Python, Transformers et traitement du langage.",
+    "status": "missing",
+    "profile_evidence": null,
+    "suggestion": null
+   },
+   {
+    "skill": "Master 2",
+    "level": "required",
+    "evidence": "Profil : Master 2 ou dernière année d'école d'ingénieurs.",
+    "status": "to_confirm",
+    "profile_evidence": null,
+    "suggestion": null
+   }
+  ],
+  "projects": [
+   {
+    "skill": "Transformers",
+    "title": "Build a transformer model on public text data.",
+    "goal": "Train a model using Hugging Face's free tools.",
+    "steps": [
+     "Download the English Wikipedia dataset from Hugging Face.",
+     "Train a transformer model locally with PyTorch and save weights.",
+     "Push the code and model to a public GitHub repository."
+    ],
+    "duration": "Weekend",
+    "shows": "A recruiter can open the repo."
+   },
+   {
+    "skill": "traitement du langage",
+    "title": "Create a text analysis dashboard with Python.",
+    "goal": "Visualise NLP metrics on public news data.",
+    "steps": [
+     "Scrape articles from a public news site using BeautifulSoup.",
+     "Process the text with NLTK to calculate sentiment scores.",
+     "Display results in an interactive Jupyter notebook."
+    ],
+    "duration": "Weekend",
+    "shows": "A recruiter can open the notebook."
+   }
+  ]
+ }
+}

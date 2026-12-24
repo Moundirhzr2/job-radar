@@ -128,6 +128,7 @@ mesurée avant qu'on fasse confiance à une réponse.
 | 10 | Écoles, interface, suivi des réponses | Fait : les annonces d'écoles passent après celles des employeurs (nDCG@10 0,53 → 0,91 sur 426 jugements ; règles écrites d'après ces mêmes jugements, donc score optimiste), nouvelle interface animée (`DESIGN.md`), suivi des réponses des entreprises |
 | 11 | LLM local et contrôle de la recherche | Fait : analyse en étapes (offre lue seule, contrôle par le code, compléments), mesurée par `radar eval fit` ; recherche mesurée sur 8 demandes fixées avant tout résultat (nDCG@10 0,90, jugées par un LLM) ; seuil de confiance à revoir sur plus de demandes |
 | 12 | Agent, serveur MCP, traces | Fait : quatre outils en lecture seule (`radar mcp`), agent local (`radar agent`) mesuré sur des questions entières (27/30, et 30/30 sur des questions écrites après les réglages), outil privé fermé après la lecture d'une offre (injection constatée), traces OpenTelemetry |
+| 13 | Démo publique | Conteneur prêt (`demo/`) : vrais modèles (versions 8 bits), 77 offres et un CV fictifs, lecture seule. Offres fictives car celles de France Travail ne se republient que sous licence (affichage complet, source, date) et que les conditions de La bonne alternance n'ont pas pu être lues ; reste le choix de l'hébergeur |
 
 Qualité des données repérée sur France Travail : des « alternances » sont publiées par des écoles
 qui recrutent des élèves pour leurs formations, pas par des employeurs. À signaler en croisant
