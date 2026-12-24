@@ -23,6 +23,7 @@ from pydantic import BaseModel
 from .. import db, llm
 from ..models import Kind
 from ..sources.geo import Geocoder, GeocodingUnavailable
+from ..telemetry import propagate, tracer
 
 STATIC = Path(__file__).parent / "static"
 DEFAULT_DATABASE_URL = "postgresql://radar:radar@localhost:5433/radar"
@@ -313,10 +314,24 @@ def create_app(services: Services | None = None) -> FastAPI:
         title="Job Radar",
         docs_url="/api/docs",
         openapi_url="/api/openapi.json",
+        # FastAPI's own spans would record the query string, so the student's request: see traced().
+        telemetry={"tracing": False, "metrics": False, "logs": False},
         lifespan=lifespan,
     )
     app.state.services = services
     app.state.pool = pool
+
+    @app.middleware("http")
+    async def traced(request: Request, call_next):
+        if not request.url.path.startswith("/api/"):
+            return await call_next(request)
+        caller = propagate.extract(request.headers)
+        with tracer.start_as_current_span(request.method, context=caller) as span:
+            response = await call_next(request)
+            if route := request.scope.get("route"):  # /api/offers/{offer_id}, never the query
+                span.update_name(f"{request.method} {route.path}")
+            span.set_attribute("http.response.status_code", response.status_code)
+            return response
 
     rewrites: OrderedDict[tuple[str, str], object] = OrderedDict()
     rewrites_lock = threading.Lock()
@@ -342,6 +357,15 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise fail(404, "offer_not_found", "Offre introuvable.")
         return offer
 
+    def refuses_ai(source: str, url: str) -> bool:
+        return source != "france_travail" and not services.allows_ai_input(url)
+
+    def check_ai_input(offer: db.StoredOffer) -> None:
+        if refuses_ai(offer.source, offer.url):
+            raise fail(
+                403, "ai_input_refused", "Ce site refuse que ses pages servent d'entrée à une IA."
+            )
+
     def profile_for_claude(offer: db.StoredOffer) -> str:
         profile = services.profile()
         if not profile.strip():
@@ -350,10 +374,7 @@ def create_app(services: Services | None = None) -> FastAPI:
                 "profile_missing",
                 "Ton profil manque : mets ton CV en texte dans data/profile.md.",
             )
-        if offer.source != "france_travail" and not services.allows_ai_input(offer.url):
-            raise fail(
-                403, "ai_input_refused", "Ce site refuse que ses pages servent d'entrée à une IA."
-            )
+        check_ai_input(offer)
         return profile
 
     @app.get("/api/towns")
@@ -464,6 +485,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         kind: Kinds = None,
         rewrite: bool = True,
         rerank: bool = True,
+        for_ai: bool = False,  # the MCP server: leave out the sites that refuse AI input
         limit: Annotated[int, Query(ge=1, le=50)] = 20,
     ):
         from ..pipeline import CONFIDENCE, find
@@ -491,6 +513,8 @@ def create_app(services: Services | None = None) -> FastAPI:
             reranker=services.reranker() if rerank else None,
             limit=limit,
         )
+        if for_ai:
+            results.candidates = [c for c in results.candidates if not refuses_ai(c.source, c.url)]
         return {
             "query": {
                 "text": results.query.text,
@@ -523,6 +547,15 @@ def create_app(services: Services | None = None) -> FastAPI:
             ],
         }
 
+    @app.post("/api/card/free", status_code=204)
+    def free_card():
+        """radar agent, before its local model answers: the re-ranker leaves the graphics card.
+        The next search loads it again."""
+        if drop := getattr(services.reranker, "drop", None):
+            drop()
+            gc.collect()
+        return Response(status_code=204)
+
     @app.get("/api/elsewhere")
     def elsewhere(
         q: Annotated[str, Query(min_length=2, max_length=300)],
@@ -538,8 +571,10 @@ def create_app(services: Services | None = None) -> FastAPI:
         ]
 
     @app.get("/api/offers/{offer_id}")
-    def offer(conn: Conn, offer_id: int):
+    def offer(conn: Conn, offer_id: int, for_ai: bool = False):
         o = stored_offer(conn, offer_id)
+        if for_ai:
+            check_ai_input(o)
         tracked = conn.execute(
             "SELECT id FROM applications WHERE offer_id = %s ORDER BY id LIMIT 1", (offer_id,)
         ).fetchone()

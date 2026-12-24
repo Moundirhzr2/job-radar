@@ -14,7 +14,7 @@ import anthropic
 from pydantic import BaseModel, Field, PrivateAttr, create_model
 
 from .fit import DEFAULT_MODEL, quoted
-from .llm import is_local, ollama_parse
+from .llm import claude_parse, is_local, ollama_parse
 from .rewrite import FALLBACK_BETA, client
 
 SYSTEM = """\
@@ -98,7 +98,8 @@ def write(
     )
     if api is None and is_local(model):
         return write_local(content, profile, model)
-    response = (api or client()).beta.messages.parse(
+    response = claude_parse(
+        api or client(),
         model=model,
         max_tokens=16000,
         system=SYSTEM,

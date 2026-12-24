@@ -63,13 +63,13 @@
   <!-- App -->
   <rect x="580" y="96" width="340" height="130" rx="12" fill="#ffffff" stroke="#11161c"/>
   <text x="598" y="124" font-size="15" font-weight="700" fill="#11161c">Local web app</text>
-  <text x="598" y="148" font-size="13" fill="#33404c">FastAPI · plain JavaScript · Leaflet map (IGN)</text>
+  <text x="598" y="148" font-size="13" fill="#33404c">FastAPI · JavaScript · Leaflet map · MCP server</text>
   <text x="598" y="168" font-size="13" fill="#33404c">CV vs offer: every quote verified</text>
   <text x="598" y="188" font-size="13" fill="#33404c">draft to the recruiter, sent by me</text>
   <text x="598" y="212" font-size="12" fill="#c2185f">8,600 companies that take apprentices</text>
   <path d="M813 334 V230" stroke="#5a6672" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M524 161 H576" stroke="#5a6672" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-  <text x="40" y="500" font-size="13" fill="#5a6672">Measured: nDCG@10, MRR, P@10, recall@50 on blind judgments · 178 tests · GitHub Actions CI</text>
+  <text x="40" y="500" font-size="13" fill="#5a6672">Measured: nDCG@10, MRR, P@10, recall@50 on blind judgments · 198 tests · GitHub Actions CI</text>
   <text x="40" y="524" font-size="13" fill="#5a6672">No job-board scraping · no personal data collected · with a local LLM, nothing leaves the laptop</text>
 </svg>

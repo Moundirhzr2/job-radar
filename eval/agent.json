@@ -1,0 +1,186 @@
+[
+ {
+  "question": "Trouve-moi une alternance data analyst à Lyon",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": "Lyon",
+    "contract": "apprenticeship"
+   }
+  }
+ },
+ {
+  "question": "alternance développeur python partout en France",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": null,
+    "contract": "apprenticeship"
+   }
+  }
+ },
+ {
+  "question": "Je cherche un stage en cybersécurité à Toulouse",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": "Toulouse",
+    "contract": "internship"
+   }
+  }
+ },
+ {
+  "question": "Montre-moi 3 alternances DevOps autour de Strasbourg",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": "Strasbourg",
+    "contract": "apprenticeship",
+    "limit": 3
+   }
+  }
+ },
+ {
+  "question": "Find me a data engineer apprenticeship within 100 km of Mulhouse",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": "Mulhouse",
+    "contract": "apprenticeship",
+    "radius_km": 100
+   }
+  }
+ },
+ {
+  "question": "Y a-t-il des alternances en intelligence artificielle à moins de 30 km de Paris ?",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": "Paris",
+    "contract": "apprenticeship",
+    "radius_km": 30
+   }
+  }
+ },
+ {
+  "question": "Un job étudiant à Colmar ?",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": "Colmar",
+    "contract": "student_job"
+   }
+  }
+ },
+ {
+  "question": "apprentissage développeur web à Nantes",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": "Nantes",
+    "contract": "apprenticeship"
+   }
+  }
+ },
+ {
+  "question": "I want an internship in embedded systems, anywhere in France",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": null,
+    "contract": "internship"
+   }
+  }
+ },
+ {
+  "question": "Compare mon CV avec la meilleure alternance BI à Lille",
+  "expected": {
+   "tool": "search_offers",
+   "arguments": {
+    "town": "Lille",
+    "contract": "apprenticeship"
+   }
+  }
+ },
+ {
+  "question": "Lis-moi l'offre #4521",
+  "expected": {
+   "tool": "get_offer",
+   "arguments": {
+    "offer_id": 4521
+   }
+  }
+ },
+ {
+  "question": "What does offer 18230 ask for?",
+  "expected": {
+   "tool": "get_offer",
+   "arguments": {
+    "offer_id": 18230
+   }
+  }
+ },
+ {
+  "question": "Est-ce que mon CV colle avec l'offre 9917 ?",
+  "expected": {
+   "tool": "analyze_fit",
+   "arguments": {
+    "offer_id": 9917
+   }
+  }
+ },
+ {
+  "question": "Quelles compétences me manquent pour l'offre #30412 ?",
+  "expected": {
+   "tool": "analyze_fit",
+   "arguments": {
+    "offer_id": 30412
+   }
+  }
+ },
+ {
+  "question": "Où en sont mes candidatures ?",
+  "expected": {
+   "tool": "list_applications",
+   "arguments": {
+    "status": null
+   }
+  }
+ },
+ {
+  "question": "Which companies rejected me?",
+  "expected": {
+   "tool": "list_applications",
+   "arguments": {
+    "status": [
+     "rejected",
+     null
+    ]
+   }
+  }
+ },
+ {
+  "question": "Qui dois-je relancer cette semaine ?",
+  "expected": {
+   "tool": "list_applications",
+   "arguments": {
+    "status": [
+     null,
+     "sent"
+    ]
+   }
+  }
+ },
+ {
+  "question": "Bonjour, ça va ?",
+  "expected": null
+ },
+ {
+  "question": "Quelle est la capitale de l'Italie ?",
+  "expected": null
+ },
+ {
+  "question": "Merci, c'est parfait !",
+  "expected": null
+ }
+]

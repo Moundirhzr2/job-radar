@@ -8,7 +8,7 @@ Personal project · Moundir Houazar · M1 Computer Science and Mobility, Univers
 
 ![Home page: France drawn in dots, one per area that is hiring, from the real offers](docs/home.png)
 
-**21,000 live offers** · **local LLM**, no API key · **re-ranking on the GPU** · **measured on 571 judgments**
+**21,000 live offers** · **local LLM**, no API key · **re-ranking on the GPU** · **measured on 571 judgments** · **MCP server and local agent**
 
 </div>
 
@@ -39,6 +39,31 @@ Then comes the generation, the G of the RAG: a local model (qwen3.5:4b through O
 The page shows step 1 while step 3 is still running. The draft to the recruiter works the same way: each fact cites a line of my CV. Claude can replace the local model.
 
 `radar explain "alternance data analyst"` prints what each step produced on a real search; one such trace is kept in `docs/rag-trace.md`.
+
+## An agent that uses it
+
+The radar is also an **MCP server**: an assistant such as Claude, or the local model through `radar agent`, gets four tools: search the offers, read one, compare it with my CV, list my applications. They only read: none can apply, write or send.
+
+![One question to the agent: each call to the local model and each tool, with its duration](docs/trace.svg)
+
+The agent loop is written out, without a framework. Code, not the model, holds the limits: six steps at most, never the same call twice, arguments checked against each tool's schema, and a warning when an offer number in the answer never came from a tool.
+
+**Measured,** with fixed answers behind the tools so that the runs can be compared (qwen3.5:4b, each whole question asked three times):
+
+| | Right |
+|---|---:|
+| First tool and its arguments, 20 questions | 19/20 |
+| Exactly the right tools, 10 questions used to tune the agent | 27/30 |
+| Exactly the right tools, 10 questions written afterwards | 30/30 |
+
+What these runs and the traces found:
+
+- **An offer could give orders.** A sentence planted in an offer made the model open my applications, whatever its instructions said. Now, once the text of an offer is read, that tool is closed by code. The rule covers this tool only: a planted text can still influence the wording of an answer.
+- **A missing name was invented.** One tool returned an analysis without the company; the model made one up. The tool now returns it.
+- **The model announced steps instead of doing them.** It is now told once to go on.
+- **Two models fought for the 4 GB card.** The trace showed a re-ranking of 67 s instead of 5. Each model now leaves the card when its turn ends.
+
+Ten questions are few, and the tools' answers were made up for the test. On real offers a full question takes one to two minutes on this laptop.
 
 ## Measured before trusted
 
@@ -104,6 +129,7 @@ Speed also came from the card: left alone, Ollama kept 14 of 33 layers on the GP
 - **My CV against an offer:** covered, to confirm, missing, and a weekend project for the main gaps.
 - **A draft to the recruiter,** written in the offer's language; I read it, edit it and send it myself.
 - **The same search on LinkedIn, Welcome to the Jungle, HelloWork and Indeed,** as prefilled links opened in my browser: the radar never reads those sites.
+- **An agent and an MCP server:** the same radar, used by an AI assistant, read only.
 - **A reply tracker:** one click when a company answers, then the reply rate, the average delay and who still has to answer.
 
 ![The reply tracker, shown with made-up companies](docs/tracker.png)
@@ -124,7 +150,21 @@ uv run radar index                   # vectors of the new offers, on the GPU whe
 uv run radar web                     # http://127.0.0.1:8000
 ```
 
-`scripts\install-refresh-task.ps1` refreshes everything every night at 4:00. Other commands: `radar search`, `radar explain`, `radar fit`, `radar draft`, `radar eval pool | page | import | score | fit`.
+Ask the local agent, or plug the radar into an assistant that speaks MCP (`radar web` must be running):
+
+```bash
+uv run radar agent "Find 3 data apprenticeships in Lyon and tell me what I am missing for the best one"
+```
+
+```json
+{ "mcpServers": { "job-radar": { "command": "uv", "args": ["--directory", "C:/path/to/job-radar", "run", "radar", "mcp"] } } }
+```
+
+With a hosted assistant, what the tools return (offers, the analysis of the CV, the list of applications) is sent to it; with `radar agent` nothing leaves the computer.
+
+To see the traces: `docker compose --profile trace up -d`, set `OTEL_EXPORTER_OTLP_ENDPOINT` to `http://127.0.0.1:4318`, then open `http://127.0.0.1:16686`.
+
+`scripts\install-refresh-task.ps1` refreshes everything every night at 4:00. Other commands: `radar search`, `radar explain`, `radar fit`, `radar draft`, `radar eval pool | page | import | score | fit | agent | agent-runs`.
 
 ## Rules
 
@@ -136,7 +176,7 @@ Official APIs and data published by the companies only. No scraping of job board
 docker compose up -d --wait && uv run pytest
 ```
 
-178 tests: the sources and their failures, the hours rules for student jobs, the hybrid SQL search on a real PostgreSQL, the re-ranking, the school rules, the reply tracker, the local LLM against a fake Ollama server, the quote checks, the web API and the evaluation. GitHub Actions runs them on every push.
+198 tests: the sources and their failures, the hours rules for student jobs, the hybrid SQL search on a real PostgreSQL, the re-ranking, the school rules, the reply tracker, the local LLM against a fake Ollama server, the quote checks, the MCP tools and the agent loop with a scripted model, the web API and the evaluation. GitHub Actions runs them on every push.
 
 ## Files
 
@@ -150,6 +190,8 @@ docker compose up -d --wait && uv run pytest
 | `src/job_radar/schools.py` | the rules that recognise an ad posted by a school |
 | `src/job_radar/local_fit.py` | the CV against an offer, in steps for a small model |
 | `src/job_radar/fit.py`, `draft.py` | CV against an offer, draft to the recruiter, quote checks |
+| `src/job_radar/mcp_server.py`, `agent.py` | the read-only tools, and the loop of the local agent |
+| `src/job_radar/telemetry.py` | OpenTelemetry traces: durations and tokens, never the texts |
 | `src/job_radar/evaluate.py`, `judge_page.*` | pooling, blind judging page, nDCG / MRR / P@10 / recall |
 | `src/job_radar/web/` | FastAPI and the page (Leaflet map, French and English) |
 | `eval/` | the requests and the judgments, with who judged and why |

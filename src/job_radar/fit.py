@@ -24,7 +24,7 @@ from typing import Literal
 import anthropic
 from pydantic import BaseModel, Field, PrivateAttr
 
-from .llm import MODEL, is_local
+from .llm import MODEL, claude_parse, is_local
 from .rewrite import FALLBACK_BETA, client
 
 DEFAULT_MODEL = MODEL
@@ -175,7 +175,8 @@ def analyse(
         return check(
             local_fit.analyse(offer, profile, model, lang, on_partial=on_partial), offer, profile
         )
-    response = (api or client()).beta.messages.parse(
+    response = claude_parse(
+        api or client(),
         model=model,
         max_tokens=16000,
         system=system,

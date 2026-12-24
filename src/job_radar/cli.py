@@ -9,6 +9,7 @@ radar offers --town Mulhouse --radius 30 --kind internship apprenticeship
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
 import sys
 from datetime import datetime
@@ -16,7 +17,7 @@ from datetime import datetime
 import truststore
 from dotenv import load_dotenv
 
-from . import db, llm
+from . import db, llm, telemetry
 from .models import Kind
 from .sources.careers.ats import Board, fetch_board
 from .sources.careers.fetch import PoliteFetcher
@@ -560,6 +561,115 @@ def cmd_web(args) -> None:
     uvicorn.run(create_app(), host=args.host, port=args.port, log_level="warning")
 
 
+def cmd_mcp(args) -> None:
+    from .mcp_server import build
+
+    build().run("stdio")  # nothing may be printed here: stdout carries the protocol
+
+
+def cmd_agent(args) -> None:
+    import asyncio
+
+    import httpx
+
+    from .agent import run
+    from .mcp_server import APP, build
+
+    def show(step) -> None:
+        arguments = ", ".join(f"{k}={v!r}" for k, v in step.arguments.items())
+        print(f"  {'✗' if step.error else '→'} {step.tool}({arguments})", flush=True)
+
+    def free_card() -> None:
+        # A 4 GB card shared with the re-ranker made each turn of the model 2 to 3 times slower.
+        with contextlib.suppress(httpx.HTTPError):  # app not started: the tools will say so
+            httpx.post(f"{APP}/api/card/free", timeout=30)
+
+    answer = asyncio.run(
+        run(args.question, build(), args.model, on_step=show, before_model=free_card)
+    )
+    print(f"\n{answer.text}")
+    if answer.unknown_offers:
+        numbers = ", ".join(f"#{n}" for n in answer.unknown_offers)
+        print(f"\n⚠ Offres citées qu'aucun outil n'a renvoyées : {numbers}")
+
+
+def cmd_eval_agent(args) -> None:
+    """Tool choice: the first call the model makes, against the one written by hand."""
+    import asyncio
+    import json
+    import time
+    from pathlib import Path
+
+    from mcp import Client
+
+    from .agent import SYSTEM, ask_model, ollama_tools, right_call
+    from .mcp_server import build
+
+    async def published():
+        async with Client(build()) as client:
+            return ollama_tools((await client.list_tools()).tools)
+
+    tools = asyncio.run(published())
+    cases = json.loads(Path(args.reference).read_text(encoding="utf-8"))
+    right, seconds = 0, []
+    for case in cases:
+        messages = [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": case["question"]},
+        ]
+        started = time.perf_counter()
+        message = ask_model(args.model, messages, tools, keep_alive="60s")
+        seconds.append(time.perf_counter() - started)
+        ok = right_call(message, case["expected"])
+        right += ok
+        calls = [c["function"] for c in message.get("tool_calls") or []]
+        made = "; ".join(f"{c['name']}({c['arguments']})" for c in calls) or "aucun outil"
+        print(f"{'✓' if ok else '✗'} {case['question']}\n    {made}", flush=True)
+    print(f"\nBon premier appel : {right}/{len(cases)} ({right / len(cases):.0%})")
+    print(f"Temps médian : {sorted(seconds)[len(seconds) // 2]:.1f} s")
+
+
+def cmd_eval_agent_runs(args) -> None:
+    """Whole questions, on an app with fixed answers: were the right tools used, and no other?"""
+    import asyncio
+    import json
+    import time
+    from functools import partial
+    from pathlib import Path
+
+    import httpx
+
+    from .agent import ask_model, run
+    from .mcp_server import build
+
+    loaded = partial(ask_model, keep_alive="60s")
+    reference = json.loads(Path(args.reference).read_text(encoding="utf-8"))
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        found = reference["app"].get(request.url.path)
+        if found is None:
+            return httpx.Response(404, json={"detail": "introuvable"})
+        return httpx.Response(200, json=found)
+
+    http = httpx.Client(base_url="http://app", transport=httpx.MockTransport(answer))
+    right, invented, seconds = 0, 0, []
+    for case in reference["runs"] * args.repeat:  # the card's rounding changes some answers
+        started = time.perf_counter()
+        result = asyncio.run(run(case["question"], build(http), args.model, chat=loaded))
+        seconds.append(time.perf_counter() - started)
+        used = [s.tool for s in result.steps if not s.error]
+        ok = sorted(used) == sorted(case["tools"])
+        right += ok
+        invented += bool(result.unknown_offers)
+        print(f"{'✓' if ok else '✗'} {case['question']}\n    {', '.join(used) or 'aucun outil'}")
+        if args.show:
+            print(f"    {result.text}\n")
+    count = len(seconds)
+    print(f"\nBons outils, et seulement eux : {right}/{count} ({right / count:.0%})")
+    print(f"Réponses citant une offre inconnue : {invented}/{count}")
+    print(f"Temps médian : {sorted(seconds)[count // 2]:.1f} s")
+
+
 def cmd_eval_fit(args) -> None:
     """Generation: the skills the model reads in offers, against a list written by hand."""
     import json
@@ -664,6 +774,7 @@ def main(argv: list[str] | None = None) -> None:
     # system store knows.
     truststore.inject_into_ssl()
     load_dotenv()
+    telemetry.setup("job-radar")
     parser = argparse.ArgumentParser(prog="radar", description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -808,6 +919,18 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--show", action="store_true", help="affiche les compétences trouvées")
     p.set_defaults(func=cmd_eval_fit)
 
+    p = ev.add_parser("agent", help="mesure l'agent : le premier outil appelé, et ses arguments")
+    p.add_argument("--reference", default="eval/agent.json")
+    p.add_argument("--model", default=os.environ.get("RADAR_AGENT_LLM", "ollama:qwen3.5:4b"))
+    p.set_defaults(func=cmd_eval_agent)
+
+    p = ev.add_parser("agent-runs", help="mesure l'agent sur des questions entières")
+    p.add_argument("--reference", default="eval/agent-runs.json")
+    p.add_argument("--model", default=os.environ.get("RADAR_AGENT_LLM", "ollama:qwen3.5:4b"))
+    p.add_argument("--show", action="store_true", help="affiche les réponses")
+    p.add_argument("--repeat", type=int, default=1, help="pose chaque question plusieurs fois")
+    p.set_defaults(func=cmd_eval_agent_runs)
+
     p = sub.add_parser(
         "fit", help="ton profil face à une offre : acquis, à confirmer, manques, mini-projets"
     )
@@ -829,6 +952,15 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--host", default="127.0.0.1", help="127.0.0.1 : sur cet ordinateur seulement")
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(func=cmd_web)
+
+    sub.add_parser(
+        "mcp", help="serveur MCP : le radar comme outils pour un assistant IA (lecture seule)"
+    ).set_defaults(func=cmd_mcp)
+
+    p = sub.add_parser("agent", help="pose une question : un modèle local utilise le radar")
+    p.add_argument("question", help='ex. "3 alternances data à Lyon, et laquelle me va ?"')
+    p.add_argument("--model", default=os.environ.get("RADAR_AGENT_LLM", "ollama:qwen3.5:4b"))
+    p.set_defaults(func=cmd_agent)
 
     p = sub.add_parser("offers", help="le radar : les offres autour d'une commune")
     p.add_argument("--town", required=True)

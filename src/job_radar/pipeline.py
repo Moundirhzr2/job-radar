@@ -16,6 +16,7 @@ from .models import Kind
 from .rerank import Reranker, rerank
 from .rewrite import RewrittenQuery
 from .search import Candidate, Mode, SearchQuery, keywords_of, search
+from .telemetry import tracer
 
 # Below this re-ranking score for the best candidate, the radar says it found nothing
 # convincing instead of presenting weak matches as answers. Set on the evaluation set
@@ -71,11 +72,16 @@ def find(
     if not kinds and rewritten:
         kinds = tuple(Kind(k) for k in rewritten.kinds)
     query = SearchQuery(text, latitude, longitude, radius_km, keywords, tuple(kinds))
-    vector = embedder.query(text) if mode != "fulltext" else None
-    candidates = search(conn, query, vector, mode=mode, pool=pool, limit=top_k, as_of=as_of)
+    with tracer.start_as_current_span("embed query"):
+        vector = embedder.query(text) if mode != "fulltext" else None
+    with tracer.start_as_current_span("hybrid sql") as span:
+        candidates = search(conn, query, vector, mode=mode, pool=pool, limit=top_k, as_of=as_of)
+        span.set_attribute("radar.candidates", len(candidates))
     best = None
     if reranker and candidates:
-        candidates = rerank(candidates, text, reranker, top_k)
+        with tracer.start_as_current_span("rerank") as span:
+            candidates = rerank(candidates, text, reranker, top_k)
+            span.set_attribute("radar.best_score", candidates[0].extra["rerank"])
         if schools_last:
             candidates = demote_schools(candidates)
         best = candidates[0].extra["rerank"]

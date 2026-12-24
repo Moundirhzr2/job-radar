@@ -18,5 +18,13 @@ services:
       timeout: 3s
       retries: 30
 
+  # Reads the traces of searches and model calls: docker compose --profile trace up -d
+  jaeger:
+    image: jaegertracing/jaeger:2.11.0
+    profiles: ["trace"]
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4318:4318"
+
 volumes:
   pgdata:

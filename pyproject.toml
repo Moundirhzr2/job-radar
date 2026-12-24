@@ -21,6 +21,9 @@ dependencies = [
     # On Windows, the GPU build of ONNX Runtime (it also runs on the CPU when there is no
     # NVIDIA card). 1.26 is the last one built for CUDA 12, which drivers before 580 support.
     "onnxruntime-gpu[cuda,cudnn]==1.26.0; sys_platform == 'win32'",
+    "mcp>=2.4",
+    "opentelemetry-sdk>=1.46.2",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
 ]
 
 [tool.uv]

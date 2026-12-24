@@ -20,7 +20,7 @@ from typing import Literal
 import anthropic
 from pydantic import BaseModel, Field
 
-from .llm import MODEL, is_local, ollama_parse
+from .llm import MODEL, claude_parse, is_local, ollama_parse
 
 DEFAULT_MODEL = MODEL
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -78,7 +78,8 @@ def rewrite(
         return with_asked_kinds(ollama_parse(model, RewrittenQuery, SYSTEM, content, None), request)
     if profile:
         content = f"<profile>\n{profile}\n</profile>\n\n{content}"
-    response = (api or client()).beta.messages.parse(
+    response = claude_parse(
+        api or client(),
         model=model,
         max_tokens=16000,  # room for thinking: a cut-off answer would fail validation
         system=SYSTEM,
